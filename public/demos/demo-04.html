@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auction Catalogue — Product / Listing</title>
+<script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
+<link rel="stylesheet" href="/demos/back.css" />
+<style>
+@font-face{font-family:"Bodoni";src:url("/demos/fonts/BodoniModa-Roman.woff2") format("woff2");font-weight:400 900;font-display:block}
+@font-face{font-family:"Bodoni";src:url("/demos/fonts/BodoniModa-Italic.woff2") format("woff2");font-style:italic;font-weight:400 700;font-display:block}
+
+:root{
+  --lacquer:#12281f;    /* deep lacquer green ground */
+  --lacquer-lo:#0d1e17;
+  --ivory:#efe7d6;
+  --gold:#b99a5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--lacquer)}
+body{
+  font-family:"Bodoni",Didot,"Bodoni MT",serif;
+  color:var(--ivory);
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* the house rule: a single hairline of gold around the whole page */
+.frame{position:fixed;inset:16px;border:1px solid var(--gold);pointer-events:none;z-index:5}
+@media (max-width:720px){.frame{inset:9px}}
+
+.page{max-width:1180px;margin:0 auto;padding:74px 46px 90px}
+
+/* ------------------------------------------------------- house mark */
+.house{text-align:center;padding-bottom:52px}
+.mark{display:block;margin:0 auto 26px;width:56px;height:56px}
+.mark *{fill:none;stroke:var(--gold);stroke-width:1.15}
+.house .sale{
+  margin:0;font-variant:small-caps;font-size:14px;letter-spacing:.42em;color:var(--gold);
+  text-indent:.42em;
+}
+.house .session{
+  margin:16px 0 0;font-style:italic;font-size:15px;letter-spacing:.05em;color:rgba(239,231,214,.72);
+}
+
+.hair{height:1px;background:var(--gold);opacity:.55;border:0;margin:0}
+.hair.faint{opacity:.24}
+
+/* ------------------------------------------------------- a lot */
+.lot{
+  display:grid;grid-template-columns:minmax(280px,420px) 1fr;
+  gap:64px;align-items:start;
+  padding:78px 0 82px;
+}
+
+/* the object on its plate, lit the way a vitrine lights it */
+.plinth{
+  position:relative;isolation:isolate;
+  background:var(--lacquer-lo);
+  padding:34px 34px 0;
+}
+.plinth::before{
+  content:"";position:absolute;left:8%;right:8%;top:6%;bottom:20%;
+  background:radial-gradient(60% 58% at 50% 42%, rgba(239,231,214,.10), transparent 70%);
+  z-index:0;
+}
+.plinth img{
+  position:relative;z-index:1;display:block;width:100%;height:auto;
+  /* the photograph's own black ground drops away into the plate */
+  mix-blend-mode:lighten;filter:contrast(1.04) saturate(.94);
+}
+.plinth .ph{display:block;width:100%;padding-top:100%;background:rgba(239,231,214,.05)}
+/* the faint return off the plate beneath the object */
+.reflect{
+  position:relative;z-index:1;display:block;width:100%;height:76px;overflow:hidden;
+  margin-bottom:34px;
+}
+.reflect img{
+  position:absolute;left:0;bottom:0;width:100%;height:auto;
+  transform:scaleY(-1);transform-origin:50% 100%;
+  opacity:.17;mix-blend-mode:lighten;filter:blur(1.2px);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 62%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 62%);
+}
+.plate-note{
+  position:absolute;left:0;bottom:12px;width:100%;text-align:center;z-index:2;
+  font-variant:small-caps;font-size:10.5px;letter-spacing:.3em;color:rgba(185,154,91,.72);
+}
+
+/* ------------------------------------------------------- the entry */
+.entry{padding-top:6px}
+.lotno{
+  display:block;font-variant:small-caps;font-size:12.5px;letter-spacing:.44em;
+  color:var(--gold);margin-bottom:20px;
+}
+.entry h2{
+  margin:0;font-weight:500;font-size:clamp(2rem,3.1vw,3.05rem);line-height:1.08;
+  letter-spacing:-.006em;
+}
+.entry .desc{
+  margin:22px 0 0;font-style:italic;font-size:17px;line-height:1.66;
+  color:rgba(239,231,214,.84);max-width:44ch;
+}
+
+dl.meta{margin:38px 0 0;padding:0;max-width:52ch}
+dl.meta div{
+  display:grid;grid-template-columns:150px 1fr;gap:22px;
+  padding:13px 0;border-top:1px solid rgba(185,154,91,.24);
+}
+dl.meta div:last-child{border-bottom:1px solid rgba(185,154,91,.24)}
+dl.meta dt{
+  margin:0;font-variant:small-caps;font-size:11.5px;letter-spacing:.26em;
+  color:var(--gold);padding-top:.28em;
+}
+dl.meta dd{margin:0;font-size:15px;line-height:1.6;color:rgba(239,231,214,.9)}
+
+.estimate{
+  margin:40px 0 0;font-variant:small-caps;font-size:15px;letter-spacing:.28em;
+}
+.estimate span{color:var(--gold);margin-right:1.1em}
+.enquire{
+  display:inline-block;margin-top:34px;padding:.86em 1.9em;
+  border:1px solid var(--gold);color:var(--gold);text-decoration:none;
+  font-variant:small-caps;font-size:12px;letter-spacing:.3em;text-indent:.3em;
+}
+.enquire:hover{background:var(--gold);color:var(--lacquer)}
+.enquire:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}
+
+/* ------------------------------------------------------- colophon */
+.colophon{padding-top:66px;text-align:center}
+.colophon p{margin:0 0 12px;font-style:italic;font-size:14px;color:rgba(239,231,214,.62);line-height:1.8}
+.colophon .terms{
+  font-style:normal;font-variant:small-caps;font-size:11px;letter-spacing:.3em;
+  color:rgba(185,154,91,.8);padding-top:20px;
+}
+
+@media (max-width:900px){
+  .page{padding:56px 26px 76px}
+  .lot{grid-template-columns:1fr;gap:34px;padding:56px 0 58px}
+  .plinth{max-width:420px}
+  dl.meta div{grid-template-columns:1fr;gap:5px}
+  dl.meta dt{padding-top:0}
+}
+@media (max-width:430px){
+  .page{padding:44px 18px 64px}
+  .house .sale{font-size:11px;letter-spacing:.3em}
+  .entry .desc{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<span class="frame" aria-hidden="true"></span>
+
+<div class="page">
+  <header class="house">
+    <!-- the house's mark: geometry only, no name and no letterform -->
+    <svg class="mark" viewBox="0 0 56 56" aria-label="House mark" role="img">
+      <rect x="4.5" y="4.5" width="47" height="47"/>
+      <rect x="28" y="10.5" width="24.75" height="24.75" transform="rotate(45 28 10.5)"/>
+      <path d="M4.5 28 H51.5"/>
+      <circle cx="28" cy="28" r="5.2"/>
+    </svg>
+    <p class="sale">Property from Various Sources</p>
+    <p class="session">Session Two &mdash; Lots One to Three &mdash; Ten o'Clock</p>
+  </header>
+
+  <hr class="hair" />
+
+  <main>
+    <!-- LOT 1 -->
+    <section class="lot">
+      <div class="plinth">
+        <img src="/demos/assets/lot-01.png" alt="" />
+        <span class="reflect"><img src="/demos/assets/lot-01.png" alt="" aria-hidden="true" /></span>
+        <span class="plate-note">Vitrine Four</span>
+      </div>
+      <div class="entry">
+        <span class="lotno">Lot One</span>
+        <h2>A Ritual Bronze Food Vessel</h2>
+        <p class="desc">Cast in three sections, the compressed body raised on three columnar supports and set with a band of stylised masks above a register of scrolling ground, the loop handles rising from the everted rim.</p>
+        <dl class="meta">
+          <div><dt>Medium</dt><dd>Cast bronze, with malachite and azurite encrustation</dd></div>
+          <div><dt>Dimensions</dt><dd>31.4 cm high; 26.8 cm across the handles</dd></div>
+          <div><dt>Marks</dt><dd>An inscription of four characters to the interior wall</dd></div>
+          <div><dt>Provenance</dt><dd>Private collection. Acquired before 1970 and thence by descent</dd></div>
+          <div><dt>Condition</dt><dd>Stable patina throughout. An old repair to one foot</dd></div>
+        </dl>
+        <p class="estimate"><span>Estimate</span>60,000 &mdash; 90,000</p>
+        <a class="enquire" href="#">Enquire</a>
+      </div>
+    </section>
+
+    <hr class="hair" />
+
+    <!-- LOT 2 -->
+    <section class="lot">
+      <div class="plinth">
+        <img src="/demos/assets/lot-02.png" alt="" />
+        <span class="reflect"><img src="/demos/assets/lot-02.png" alt="" aria-hidden="true" /></span>
+        <span class="plate-note">Vitrine Nine</span>
+      </div>
+      <div class="entry">
+        <span class="lotno">Lot Two</span>
+        <h2>An Open-Face Pocket Chronometer</h2>
+        <p class="desc">The gilt three-quarter plate movement with jewelled train and blued screws, the enamel dial laid out with Roman numerals, a subsidiary seconds ring and a sector at the upper left, in a chased case with hinged cover.</p>
+        <dl class="meta">
+          <div><dt>Medium</dt><dd>Silver gilt case, enamel dial, blued steel hands</dd></div>
+          <div><dt>Dimensions</dt><dd>54 mm diameter; 17 mm deep</dd></div>
+          <div><dt>Marks</dt><dd>Numbered to the movement and again to the inner case</dd></div>
+          <div><dt>Provenance</dt><dd>By descent within one family. Offered in these rooms twice previously</dd></div>
+          <div><dt>Condition</dt><dd>Running at the time of cataloguing. Not tested for accuracy</dd></div>
+        </dl>
+        <p class="estimate"><span>Estimate</span>18,000 &mdash; 24,000</p>
+        <a class="enquire" href="#">Enquire</a>
+      </div>
+    </section>
+
+    <hr class="hair" />
+
+    <!-- LOT 3 -->
+    <section class="lot">
+      <div class="plinth">
+        <img src="/demos/assets/lot-03.png" alt="" />
+        <span class="reflect"><img src="/demos/assets/lot-03.png" alt="" aria-hidden="true" /></span>
+        <span class="plate-note">Vitrine One</span>
+      </div>
+      <div class="entry">
+        <span class="lotno">Lot Three</span>
+        <h2>A Carved Wood Portrait Mask, on a Later Stand</h2>
+        <p class="desc">The high coiffure dressed in four lobes and incised throughout, above a serene face with lowered lids, a narrow nose and small mouth, the scarification picked out at the temples, the surface with a dry age-worn patina.</p>
+        <dl class="meta">
+          <div><dt>Medium</dt><dd>Carved hardwood, with traces of kaolin and pigment</dd></div>
+          <div><dt>Dimensions</dt><dd>38.1 cm high, excluding the stand</dd></div>
+          <div><dt>Marks</dt><dd>An old collection number in white ink to the reverse</dd></div>
+          <div><dt>Provenance</dt><dd>Collected in the field; thereafter in a single private collection</dd></div>
+          <div><dt>Condition</dt><dd>A shrinkage crack to the reverse. Losses to one ear</dd></div>
+        </dl>
+        <p class="estimate"><span>Estimate</span>45,000 &mdash; 65,000</p>
+        <a class="enquire" href="#">Enquire</a>
+      </div>
+    </section>
+
+    <hr class="hair faint" />
+  </main>
+
+  <footer class="colophon">
+    <p>All lots are sold as viewed and as described in the printed catalogue.<br />Condition reports are given as an opinion only and are not a statement of fact.</p>
+    <p>Viewing on the two days preceding the sale, ten until six, and on the morning of the sale until nine.</p>
+    <p class="terms">Conditions of Sale on Request</p>
+  </footer>
+</div>
+
+<a class="heft-back" href="/#work">&#8592; BACK</a>
+<script src="/demos/back.js"></script>
+<script>
+// A lot with no photograph is still a lot: hold its place on the plate.
+(function () {
+  document.querySelectorAll(".plinth > img").forEach(function (img) {
+    var fail = function () {
+      var ph = document.createElement("span");
+      ph.className = "ph";
+      img.replaceWith(ph);
+    };
+    img.addEventListener("error", fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+  document.querySelectorAll(".reflect img").forEach(function (img) {
+    img.addEventListener("error", function () {
+      img.parentNode.remove();
+    });
+  });
+})();
+</script>
+</body>
+</html>

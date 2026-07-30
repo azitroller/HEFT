@@ -1,0 +1,26 @@
+/* Self-hosted, latin-subset woff2 only. font-display: block per charter —
+   a flash of fallback type breaks the illusion of mass. */
+
+@font-face {
+  font-family: "Tanker";
+  src: url("/fonts/Tanker-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Gambarino";
+  src: url("/fonts/Gambarino-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/MartianMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Instrument Panel — Header / Navigation</title>
+<script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
+<link rel="stylesheet" href="/demos/back.css" />
+<style>
+@font-face{font-family:"Bebas";src:url("/demos/fonts/BebasNeue.woff2") format("woff2");font-display:block}
+@font-face{font-family:"STMono";src:url("/demos/fonts/ShareTechMono.woff2") format("woff2");font-display:block}
+
+:root{
+  --steel:#26282b;
+  --steel-hi:#3a3d41;
+  --steel-lo:#141517;
+  --seam:#0a0b0c;
+  --amber:#ffb03a;
+  --amber-dim:#7a5316;
+  --warn:#d8332a;
+  --engrave:#9aa1a6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--steel-lo)}
+body{
+  min-height:100vh;
+  color:var(--engrave);
+  font-family:"Bebas",sans-serif;
+  /* brushed metal: fine vertical striations over a shallow cross-panel fall */
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.035) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg,#2c2f33 0%, #24262a 42%, #1d1f22 100%);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ------------------------------------------------ panel furniture */
+.screw{position:absolute;width:19px;height:19px;border-radius:50%;
+  background:linear-gradient(150deg,#4a4e53,#1a1c1e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 2px rgba(0,0,0,.8), 0 1px 2px rgba(0,0,0,.6)}
+.screw::before{content:"";position:absolute;inset:4px;border-radius:50%;
+  background:linear-gradient(150deg,#33363a,#202225);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.9)}
+.screw::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:2px;margin-left:-1px;
+  background:#0e0f11;box-shadow:1px 0 0 rgba(255,255,255,.12);transform:rotate(var(--tw,22deg));transform-origin:50% 50%}
+
+.seam{height:3px;background:var(--seam);
+  box-shadow:0 1px 0 rgba(255,255,255,.09), inset 0 1px 2px rgba(0,0,0,.9)}
+
+.rivets{display:flex;justify-content:space-between;padding:0 26px;margin:7px 0 0}
+.rivets i{width:5px;height:5px;border-radius:50%;background:#15171a;
+  box-shadow:0 1px 0 rgba(255,255,255,.13), inset 0 1px 1px rgba(0,0,0,.9)}
+
+.eng{font-family:"Bebas",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--engrave);
+  text-shadow:0 1px 0 rgba(255,255,255,.07), 0 -1px 0 rgba(0,0,0,.75)}
+.mono{font-family:"STMono",monospace}
+
+/* ------------------------------------------------ shell */
+.machine{position:relative;min-height:100vh;padding:34px 30px 30px;display:flex;flex-direction:column}
+.lower{flex:1 1 auto}
+.machine>.screw:nth-of-type(1){top:14px;left:14px}
+.machine>.screw:nth-of-type(2){top:14px;right:14px;--tw:-38deg}
+.machine>.screw:nth-of-type(3){bottom:14px;left:14px;--tw:64deg}
+.machine>.screw:nth-of-type(4){bottom:14px;right:14px;--tw:8deg}
+
+/* ------------------------------------------------ instrument cluster */
+.cluster{
+  display:grid;
+  grid-template-columns:minmax(300px,1.25fr) minmax(280px,1.4fr) 198px 224px;
+  gap:14px;
+  padding:16px;
+  background:linear-gradient(180deg,#303337,#212326);
+  border-top:1px solid rgba(255,255,255,.11);
+  border-bottom:2px solid #0c0d0e;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45);
+}
+.bay{position:relative;padding:11px 13px 13px;background:linear-gradient(180deg,#212326,#191b1d);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 -1px 0 rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.55)}
+.bay-title{font-size:12px;line-height:1;margin:0 0 11px;letter-spacing:.3em}
+
+/* -------- split-flap readout */
+.flap{display:flex;gap:3px}
+.cell{position:relative;flex:1 1 0;min-width:0;height:62px;background:#0c0906;
+  box-shadow:inset 0 0 0 1px #000, inset 0 2px 6px rgba(0,0,0,.9), 0 0 16px rgba(255,176,58,.10);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cell span{font-family:"Bebas",sans-serif;font-size:44px;line-height:1;color:var(--amber);
+  text-shadow:0 0 10px rgba(255,176,58,.65), 0 0 26px rgba(255,176,58,.28)}
+.cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000;
+  box-shadow:0 1px 0 rgba(255,176,58,.16);z-index:2}
+/* scanline + CRT bloom, on the amber display only */
+.cell::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(180deg, rgba(0,0,0,.45) 0 1px, transparent 1px 3px);
+  mix-blend-mode:multiply}
+.flap-legend{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;letter-spacing:.2em}
+.flap-legend .mono{color:var(--amber-dim);letter-spacing:.12em}
+
+/* -------- rocker switches */
+.switches{display:flex;gap:11px}
+.sw{flex:1 1 0;min-width:0;text-align:center}
+.rocker{position:relative;height:56px;background:#131416;padding:3px;
+  box-shadow:inset 0 0 0 1px #000, inset 0 2px 5px rgba(0,0,0,.85)}
+.rocker i{position:absolute;left:3px;right:3px;height:26px;display:block;
+  background:linear-gradient(180deg,#4c5055,#2c2f32);box-shadow:0 1px 0 rgba(255,255,255,.12), 0 2px 4px rgba(0,0,0,.6)}
+.rocker i.up{top:3px}
+.rocker i.dn{bottom:3px;background:linear-gradient(180deg,#232528,#171819);box-shadow:inset 0 2px 4px rgba(0,0,0,.8)}
+/* the one switch left thrown: bottom half pressed, top half proud and lit */
+.sw.on .rocker i.up{background:linear-gradient(180deg,#5a5e63,#33373b)}
+.sw.on .rocker i.dn{background:linear-gradient(180deg,#120e06,#1d1509);box-shadow:inset 0 3px 6px rgba(0,0,0,.95)}
+.sw.on .rocker::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:5px;background:var(--amber);
+  box-shadow:0 0 9px rgba(255,176,58,.85), 0 0 20px rgba(255,176,58,.45)}
+.sw a{display:block;text-decoration:none;margin-top:9px;font-size:13px;line-height:1;letter-spacing:.16em}
+.sw a:hover{color:#d6dcdf}
+.sw.on a{color:var(--amber);text-shadow:0 0 8px rgba(255,176,58,.5)}
+.sw small{display:block;margin-top:4px;font-family:"STMono",monospace;font-size:8px;letter-spacing:.1em;color:#5f666a}
+
+/* -------- indicator lamps */
+.lamps{display:flex;gap:14px;justify-content:space-between;padding-top:4px}
+.lamp{text-align:center;flex:1 1 0}
+.bulb{width:19px;height:19px;margin:0 auto;border-radius:50%;background:#101113;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.9), inset 0 0 0 2px #35383c, 0 1px 0 rgba(255,255,255,.08)}
+.bulb.lit{background:var(--amber);box-shadow:inset 0 0 6px rgba(255,255,255,.75), inset 0 0 0 2px #4a3a18, 0 0 12px rgba(255,176,58,.8), 0 0 26px rgba(255,176,58,.35)}
+.bulb.warn{background:var(--warn);box-shadow:inset 0 0 6px rgba(255,255,255,.55), inset 0 0 0 2px #4b1d1a, 0 0 12px rgba(216,51,42,.75)}
+.lamp b{display:block;margin-top:8px;font-size:9px;font-weight:400;letter-spacing:.16em}
+
+/* -------- rotary dial */
+.dial-wrap{display:flex;align-items:center;gap:12px}
+.dial{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:50%;
+  background:linear-gradient(160deg,#404448,#1c1e21);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16), inset 0 -3px 8px rgba(0,0,0,.8), 0 3px 7px rgba(0,0,0,.6)}
+.dial::before{content:"";position:absolute;inset:15px;border-radius:50%;
+  background:repeating-conic-gradient(#2f3236 0 2deg,#26292c 2deg 4deg);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+.dial .needle{position:absolute;left:50%;top:16px;width:3px;height:26px;margin-left:-1.5px;background:var(--amber);
+  transform-origin:50% 36px;transform:rotate(-52deg);box-shadow:0 0 8px rgba(255,176,58,.7)}
+.tick{position:absolute;left:50%;top:1px;width:1px;height:7px;margin-left:-.5px;background:#8d9498;transform-origin:50% 51px}
+.tick.maj{height:11px;width:2px;margin-left:-1px;background:#c3cacd}
+.dial-scale{font-size:10px;letter-spacing:.18em;line-height:2}
+.dial-scale u{display:block;text-decoration:none;color:var(--amber);font-family:"STMono",monospace;font-size:13px;letter-spacing:.06em}
+
+/* -------- slider */
+.slider{margin-top:6px}
+.channel{position:relative;height:16px;background:#0f1012;
+  box-shadow:inset 0 0 0 1px #000, inset 0 2px 5px rgba(0,0,0,.9)}
+.channel::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:#000;
+  box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.thumb{position:absolute;left:62%;top:-9px;width:26px;height:34px;margin-left:-13px;
+  background:repeating-linear-gradient(90deg,#4e5257 0 2px,#33363a 2px 4px);
+  box-shadow:0 1px 0 rgba(255,255,255,.2), 0 3px 6px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.6)}
+.thumb::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:var(--amber);
+  box-shadow:0 0 7px rgba(255,176,58,.8)}
+.ruler{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;letter-spacing:.14em}
+
+/* ------------------------------------------------ lower deck */
+.lower{margin-top:22px;display:grid;grid-template-columns:1fr 262px;gap:22px}
+.plates{display:flex;flex-direction:column;gap:18px}
+
+.plate{position:relative;padding:22px 26px;
+  background:linear-gradient(180deg,#2a2d31,#202225);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.4)}
+.plate .screw{width:13px;height:13px}
+.plate .screw.a{top:8px;left:8px}
+.plate .screw.b{top:8px;right:8px;--tw:-24deg}
+.plate .screw.c{bottom:8px;left:8px;--tw:47deg}
+.plate .screw.d{bottom:8px;right:8px;--tw:-9deg}
+
+.stencil{font-family:"STMono",monospace;font-size:104px;line-height:.86;letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:2px #4d5257;text-shadow:0 1px 0 rgba(255,255,255,.05)}
+.stencil-row{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.stencil-row p{margin:0 0 8px;max-width:34ch;font-family:"STMono",monospace;font-size:11px;line-height:1.9;
+  letter-spacing:.04em;color:#7e868b;text-transform:uppercase}
+
+.datatable{width:100%;border-collapse:collapse;font-family:"STMono",monospace;font-size:11px;color:#8e969b}
+.datatable th,.datatable td{text-align:left;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.55);
+  box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.datatable th{font-family:"Bebas",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--engrave);font-weight:400}
+.datatable td:last-child{text-align:right;color:var(--amber)}
+
+.stack{display:flex;flex-direction:column;gap:18px}
+.gauge{padding:18px 18px 20px;background:linear-gradient(180deg,#2a2d31,#1e2023);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(0,0,0,.55)}
+.bars{display:flex;gap:5px;align-items:flex-end;height:74px;margin-top:12px}
+.bars i{flex:1 1 0;background:#15171a;box-shadow:inset 0 0 0 1px #000}
+.bars i.on{background:var(--amber);box-shadow:0 0 8px rgba(255,176,58,.5)}
+.warnplate{display:flex;align-items:center;gap:13px;padding:15px 17px;background:#1b1416;
+  box-shadow:inset 0 0 0 2px var(--warn), inset 0 0 22px rgba(216,51,42,.16)}
+.warnplate span{font-size:14px;letter-spacing:.2em;color:#e88a84}
+.idplate{padding:15px 17px;background:linear-gradient(180deg,#1d1f22,#17191b);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+  font-family:"STMono",monospace;font-size:10px;line-height:2.1;color:#6d757a;letter-spacing:.06em}
+.idplate b{color:#9aa1a6;font-weight:400}
+
+/* the panel has to end somewhere: a stencilled sill across the bottom */
+.sill{margin-top:20px}
+.sill-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding:16px 6px 4px;flex-wrap:wrap}
+.sill .stencil{font-size:72px;opacity:.72}
+.legend{display:flex;gap:30px;flex-wrap:wrap;font-size:11px;letter-spacing:.22em;padding-bottom:12px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:9px;height:9px;background:#15171a;box-shadow:inset 0 1px 1px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12)}
+.legend i.amber{background:var(--amber);box-shadow:0 0 7px rgba(255,176,58,.6)}
+.legend i.red{background:var(--warn)}
+
+/* ------------------------------------------------ narrow */
+@media (max-width:1080px){
+  .cluster{grid-template-columns:1fr 1fr}
+  .lower{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .machine{padding:26px 14px 22px}
+  .cluster{grid-template-columns:1fr;gap:11px;padding:11px}
+  .cell{height:48px}
+  .cell span{font-size:32px}
+  .switches{flex-wrap:wrap;gap:9px}
+  .sw{flex:1 1 40%}
+  .stencil{font-size:58px}
+  .dial{width:88px;height:88px;flex-basis:88px}
+  .tick{transform-origin:50% 43px}
+  .dial .needle{top:13px;height:22px;transform-origin:50% 31px}
+}
+</style>
+</head>
+<body>
+<div class="machine">
+  <span class="screw"></span><span class="screw"></span><span class="screw"></span><span class="screw"></span>
+
+  <header class="cluster">
+    <!-- split-flap: the section the panel is currently showing -->
+    <section class="bay">
+      <h2 class="bay-title eng">Station</h2>
+      <div class="flap" id="flap" aria-label="Current section: Manifest"></div>
+      <div class="flap-legend">
+        <span class="eng">Selected</span>
+        <span class="mono">CH 04 &middot; LOCKED</span>
+      </div>
+    </section>
+
+    <!-- the navigation IS the switch bank -->
+    <nav class="bay">
+      <h2 class="bay-title eng">Transfer</h2>
+      <div class="switches">
+        <div class="sw"><div class="rocker"><i class="up"></i><i class="dn"></i></div><a href="#" class="eng">Index</a><small>01</small></div>
+        <div class="sw"><div class="rocker"><i class="up"></i><i class="dn"></i></div><a href="#" class="eng">Archive</a><small>02</small></div>
+        <div class="sw"><div class="rocker"><i class="up"></i><i class="dn"></i></div><a href="#" class="eng">Supply</a><small>03</small></div>
+        <div class="sw on"><div class="rocker"><i class="up"></i><i class="dn"></i></div><a href="#" class="eng">Manifest</a><small>04</small></div>
+        <div class="sw"><div class="rocker"><i class="up"></i><i class="dn"></i></div><a href="#" class="eng">Return</a><small>05</small></div>
+      </div>
+    </nav>
+
+    <section class="bay">
+      <h2 class="bay-title eng">Status</h2>
+      <div class="lamps">
+        <div class="lamp"><span class="bulb"></span><b class="eng">Feed</b></div>
+        <div class="lamp"><span class="bulb lit"></span><b class="eng">Hold</b></div>
+        <div class="lamp"><span class="bulb"></span><b class="eng">Vent</b></div>
+      </div>
+      <div class="slider">
+        <div class="channel"><span class="thumb"></span></div>
+        <div class="ruler eng"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+    </section>
+
+    <section class="bay">
+      <h2 class="bay-title eng">Range</h2>
+      <div class="dial-wrap">
+        <div class="dial" id="dial"><span class="needle"></span></div>
+        <div class="dial-scale eng">
+          <span>Coarse</span>
+          <u>0 4 . 2</u>
+          <span>Fine</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="rivets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="seam" aria-hidden="true" style="margin-top:9px"></div>
+
+  <main class="lower">
+    <div class="plates">
+      <section class="plate">
+        <span class="screw a"></span><span class="screw b"></span><span class="screw c"></span><span class="screw d"></span>
+        <div class="stencil-row">
+          <div class="stencil">04</div>
+          <div>
+            <p>Panel reads left to right. Throw one switch at a time.</p>
+            <p>Hold lamp stays lit while the feed is under load. Do not vent under load.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <span class="screw a"></span><span class="screw b"></span><span class="screw c"></span><span class="screw d"></span>
+        <table class="datatable">
+          <tr><th class="eng">Line pressure</th><td>NOMINAL</td><td>04.2 BAR</td></tr>
+          <tr><th class="eng">Feed rate</th><td>STEADY</td><td>118 U/M</td></tr>
+          <tr><th class="eng">Return temp</th><td>RISING</td><td>62.4 &deg;C</td></tr>
+          <tr><th class="eng">Cycle count</th><td>SINCE SERVICE</td><td>009 412</td></tr>
+          <tr><th class="eng">Last hold</th><td>MANUAL</td><td>11:04:37</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <aside class="stack">
+      <section class="gauge">
+        <h2 class="bay-title eng" style="margin-bottom:0">Load</h2>
+        <div class="bars" aria-hidden="true">
+          <i class="on" style="height:22%"></i><i class="on" style="height:38%"></i><i class="on" style="height:31%"></i>
+          <i class="on" style="height:57%"></i><i class="on" style="height:74%"></i><i style="height:46%"></i>
+          <i style="height:63%"></i><i style="height:29%"></i><i style="height:51%"></i><i style="height:35%"></i>
+        </div>
+      </section>
+
+      <section class="warnplate">
+        <span class="bulb warn"></span>
+        <span class="eng">Vent closed</span>
+      </section>
+
+      <section class="idplate">
+        <b>UNIT</b> 4471-C<br />
+        <b>BUILT</b> 1974 &middot; PLANT 06<br />
+        <b>RATED</b> 240 KG &middot; 50 HZ<br />
+        <b>PANEL</b> REV. D
+      </section>
+    </aside>
+  </main>
+
+  <div class="sill">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="rivets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sill-row">
+      <div class="legend eng">
+        <span><i class="amber"></i>Under load</span>
+        <span><i></i>Idle</span>
+        <span><i class="red"></i>Do not vent</span>
+        <span>Read left to right</span>
+      </div>
+      <div class="stencil">4471&mdash;C</div>
+    </div>
+  </div>
+</div>
+
+<a class="heft-back" href="/#work">&#8592; BACK</a>
+<script src="/demos/back.js"></script>
+<script>
+// Panel furniture only: flap cells and dial ticks. Nothing here is interactive.
+(function () {
+  var flap = document.getElementById("flap");
+  "MANIFEST".split("").forEach(function (ch) {
+    var c = document.createElement("span");
+    c.className = "cell";
+    c.innerHTML = "<span>" + ch + "</span>";
+    flap.appendChild(c);
+  });
+  var dial = document.getElementById("dial");
+  for (var i = 0; i < 32; i++) {
+    var t = document.createElement("span");
+    t.className = "tick" + (i % 4 === 0 ? " maj" : "");
+    t.style.transform = "rotate(" + (i * 11.25 - 180) + "deg)";
+    dial.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>

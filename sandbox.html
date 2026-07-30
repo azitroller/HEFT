@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEFT — SANDBOX</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <style>
+      /* Sandbox-only chrome. Not design — a test rig. */
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+      }
+      .slab {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: var(--ink);
+        color: var(--substrate);
+        font-family: var(--face-mono);
+        font-size: var(--size-label);
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        display: flex;
+        align-items: flex-end;
+        padding: var(--gap-2);
+        will-change: transform;
+      }
+      #readout {
+        position: fixed;
+        top: var(--gap-2);
+        left: var(--gap-2);
+        font-family: var(--face-mono);
+        font-size: var(--size-annotation);
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        color: var(--draft);
+        white-space: pre;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="readout">AWAKE 0/40  FPS --</div>
+    <script type="module" src="/src/sandbox.ts"></script>
+  </body>
+</html>

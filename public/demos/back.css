@@ -1,0 +1,56 @@
+/* The ONE Heft element inside a demo: the return control. Heft's palette and
+   Heft's mono, deliberately foreign to whatever world it is sitting on — an
+   ink-on-substrate chip with a hard ink edge, so it stays legible on brushed
+   charcoal, riso paper, newsprint, lacquer green, or blown-out photocopy. */
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/MartianMono-Regular.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Framed — a plate preview or the deck's full view — the demo draws no return
+   control of its own: at thumbnail size it is clutter, and in the full view the
+   deck's overlay owns BACK. A standalone visit keeps it, because there is no
+   overlay out there to get back with (the no-JS path links straight here). */
+html.heft-framed .heft-back {
+  display: none;
+}
+
+.heft-back {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2147483000;
+  display: inline-block;
+  padding: 0.7em 0.95em;
+  background: #e9eae6;
+  color: #101010;
+  border: 2px solid #101010;
+  border-radius: 0;
+  font-family: "Martian Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  /* hard-edged, no soft shadow — it is a plate screwed onto the demo */
+  box-shadow: 3px 3px 0 #101010;
+}
+
+.heft-back:hover {
+  background: #ffc400;
+}
+
+.heft-back:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .heft-back {
+    left: 12px;
+    bottom: 12px;
+    font-size: 10px;
+  }
+}

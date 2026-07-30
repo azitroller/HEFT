@@ -1,0 +1,174 @@
+/* Specimen shell. Each specimen is its own universe — the four-colour home
+   palette deliberately does NOT apply inside a specimen (per the phase brief).
+   Only the type system (Martian Mono) and the substrate wipe carry over. */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--field, #000);
+  color: var(--world-ink, #fff);
+}
+/* 01 and 02 are single-screen — everything they show is fixed-position, so the
+   document never overflows and never scrolls. 03 adds a tall scroll room. */
+
+/* --- per-world colour ------------------------------------------------ */
+
+body[data-specimen="01"] {
+  --field: #05070a; /* cold black void */
+  --world-ink: #74e6ff; /* cyan */
+  --world-accent: #eafcff;
+}
+body[data-specimen="02"] {
+  --field: #ece4d2; /* bone / cream */
+  --world-ink: #4a1e12; /* oxblood */
+  --world-accent: #9a5a2a; /* amber */
+}
+body[data-specimen="03"] {
+  --field: #efa51e; /* bright saturated field */
+  --world-ink: #17203a; /* deep contrasting ink */
+  --world-accent: #ffffff;
+}
+
+/* --- stage: the engine draws here ------------------------------------ */
+
+.spec-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.spec-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 01 & 02 turn pointer drags into ink/current (no browser gesture); 03 must let
+   a vertical touch scroll pass through to scrub the disassembly. */
+body[data-specimen="01"] .spec-stage,
+body[data-specimen="02"] .spec-stage {
+  touch-action: none;
+}
+body[data-specimen="03"] .spec-stage {
+  touch-action: pan-y;
+}
+
+/* Poster / still image, full-bleed. Doubles as the reduced-motion render. */
+.spec-still {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* --- entry / exit wipe (substrate, a hard-edged slide, never a fade) --- */
+
+.spec-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--substrate);
+  transform: translateX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+.spec-wipe.wipe-anim {
+  transition: transform 500ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* --- caption: SPECIMEN 0N / designation, bottom-left ----------------- */
+
+.spec-caption {
+  position: fixed;
+  left: 5vw;
+  bottom: 6vh;
+  z-index: 40;
+  font-family: var(--face-mono);
+  text-transform: uppercase;
+  color: var(--world-ink);
+  pointer-events: none;
+}
+.spec-caption .cap-id {
+  display: block;
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+}
+.spec-caption .cap-desig {
+  display: block;
+  margin-top: 0.5em;
+  font-size: clamp(2rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+}
+
+/* --- BACK: small mono slab, top-right, throw or click to return ------ */
+
+.spec-back {
+  position: fixed;
+  top: 5vh;
+  right: 5vw;
+  z-index: 50;
+  background: var(--world-ink);
+  color: var(--field);
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.7em 1.2em;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  touch-action: none;
+}
+.spec-back.grabbed {
+  cursor: grabbing;
+}
+.spec-back.grabbed,
+.spec-back:focus-visible {
+  outline: 3px solid var(--world-accent);
+  outline-offset: -3px;
+}
+
+/* --- 03 scrolls: a tall shaft of scroll room ------------------------- */
+
+.spec-scrollroom {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* mono readout for 03 (ASSEMBLY % / TIME arrow) */
+.spec-readout {
+  position: fixed;
+  top: 5vh;
+  left: 5vw;
+  z-index: 40;
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--world-ink);
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* free-floating drift tags for 01 */
+.spec-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--world-ink);
+  white-space: nowrap;
+  will-change: transform;
+  pointer-events: none;
+}

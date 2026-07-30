@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Risograph Poster — Hero</title>
+<script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
+<link rel="stylesheet" href="/demos/back.css" />
+<style>
+@font-face{font-family:"Anton";src:url("/demos/fonts/Anton.woff2") format("woff2");font-display:block}
+@font-face{font-family:"ArchivoBlack";src:url("/demos/fonts/ArchivoBlack.woff2") format("woff2");font-display:block}
+
+:root{
+  --paper:#efeadc;      /* uncoated stock, never pure white */
+  --pink:#ff48b0;       /* fluorescent pink drum */
+  --blue:#0f3ce8;       /* electric blue drum */
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper)}
+
+.press{
+  position:relative;width:100%;height:100vh;overflow:hidden;
+  background:var(--paper);
+  isolation:isolate;              /* the two drums blend against the paper only */
+}
+
+/* Each drum is a whole copy of the artwork in one ink, printed slightly off
+   register. Where they overlap, multiply gives the third, darker colour. */
+.ink{position:absolute;inset:0;mix-blend-mode:multiply}
+.ink-pink{color:var(--pink);transform:translate(-4px,-3px) rotate(-.18deg)}
+.ink-blue{color:var(--blue);transform:translate(3px,2px) rotate(.16deg)}
+
+/* ---------------------------------------------------------- artwork */
+.art{position:absolute;inset:0}
+
+/* the photo, bleeding off the top-right corner */
+.shot{
+  position:absolute;top:-15%;right:-13%;width:57%;
+  transform:rotate(-6.5deg);
+  isolation:isolate;               /* keep the duotone build local */
+}
+.shot img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.45) brightness(1.06)}
+/* single-ink duotone: highlights blow to paper, shadows take the drum colour */
+.shot .tint{position:absolute;inset:0;background:currentColor;mix-blend-mode:lighten}
+/* and the whole thing goes down as dots, like it was actually screened */
+.shot{
+  -webkit-mask-image:radial-gradient(circle,#000 44%,transparent 50%);
+  mask-image:radial-gradient(circle,#000 44%,transparent 50%);
+  -webkit-mask-size:3.4px 3.4px;mask-size:3.4px 3.4px;
+}
+.shot-fallback{width:100%;padding-top:74%;background:currentColor;opacity:.45}
+
+/* the headline: four tight lines, off-grid, running out of the frame */
+.head{
+  position:absolute;left:-2.2%;bottom:6.4%;
+  margin:0;transform:rotate(-2.4deg);transform-origin:0 100%;
+  font-family:"Anton",sans-serif;font-size:13.2vw;line-height:.785;
+  letter-spacing:-.045em;text-transform:uppercase;color:currentColor;
+}
+.head span{display:block}
+/* one word knocked out of a solid block of ink — paper shows through */
+.head .knock{background:currentColor;color:var(--paper);padding:0 .1em .06em;
+  display:inline-block;margin-left:-.02em}
+/* one word set against the run of the line */
+.head .turn{display:inline-block;transform:rotate(-7deg) translate(.14em,-.06em);transform-origin:0 100%}
+.head .push{margin-left:.34em}
+
+/* the counter-line, a different voice entirely */
+/* the counter-line sits in the clear band above the headline, not on it */
+.strap{
+  position:absolute;left:3.4%;top:4.6%;margin:0;max-width:44%;
+  transform:rotate(-2.1deg);
+  font-family:"ArchivoBlack",sans-serif;font-size:clamp(.72rem,1.18vw,1.08rem);
+  line-height:1.5;letter-spacing:.01em;text-transform:uppercase;
+}
+.rule{position:absolute;left:-2%;bottom:2.2%;width:42%;height:.62vw;background:currentColor;
+  transform:rotate(-2.4deg)}
+
+/* vertical run down the right edge, in the gap under the photo */
+.edge{position:absolute;right:1%;bottom:3.5%;margin:0;max-height:36%;writing-mode:vertical-rl;
+  font-family:"ArchivoBlack",sans-serif;font-size:clamp(.62rem,.8vw,.8rem);
+  letter-spacing:.4em;text-transform:uppercase}
+
+/* stock print furniture: corner registration targets and a drum bar */
+.reg{position:absolute;width:34px;height:34px}
+.reg::before,.reg::after{content:"";position:absolute;background:currentColor}
+.reg::before{left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px}
+.reg::after{top:50%;left:0;right:0;height:1.5px;margin-top:-.75px}
+.reg i{position:absolute;inset:9px;border:1.5px solid currentColor;border-radius:50%}
+.reg.tl{left:14px;top:14px}
+.reg.tr{right:14px;top:14px}
+.reg.bl{left:14px;bottom:14px}
+.bars{position:absolute;left:14px;top:64px;display:flex;flex-direction:column;gap:4px}
+.bars i{width:26px;height:11px;background:currentColor}
+.bars i.half{opacity:.5}
+.bars i.quarter{opacity:.25}
+
+/* marker annotations — drawn on afterwards, so one ink only */
+.marks{position:absolute;inset:0;pointer-events:none}
+.marks svg{position:absolute;overflow:visible}
+.marks path,.marks ellipse{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* arrows sit in the clear bands and point at the artwork; the loose circle is
+   the only mark that lands on the type, and a thin stroke reads fine there */
+.m1{left:46%;top:2%;width:190px;height:130px}
+.m2{left:5%;top:34%;width:250px;height:120px}
+.m3{right:4.5%;bottom:11%;width:200px;height:130px}
+.note{position:absolute;font-family:"ArchivoBlack",sans-serif;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase}
+.note.n1{left:41%;top:12.5%;transform:rotate(-6deg)}
+.note.n2{left:3.6%;top:15.5%;transform:rotate(3deg)}
+.note.n3{right:5.5%;bottom:29%;transform:rotate(-4deg)}
+
+/* ---------------------------------------------------- press texture */
+.halftone,.fibre{position:absolute;inset:0;pointer-events:none}
+.halftone{
+  background-image:radial-gradient(circle,#000 34%,transparent 40%);
+  background-size:3px 3px;opacity:.13;mix-blend-mode:multiply;z-index:5;
+}
+.fibre{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size:260px 260px;opacity:.3;mix-blend-mode:multiply;z-index:6;
+}
+
+@media (max-width:820px){
+  .head{font-size:24vw;line-height:.84;bottom:15%}
+  .shot{width:86%;right:-14%;top:-5%}
+  .strap{max-width:86%;font-size:.62rem;top:auto;bottom:2%;line-height:1.4}
+  .rule{width:62%;bottom:12.5%;height:2.4vw}
+  .edge,.bars{display:none}
+  .m1{left:14%;top:3%;width:130px;height:96px}
+  .m2{left:4%;top:30%;width:150px;height:80px}
+  .m3{display:none}
+  .note.n1{left:52%;top:2%}
+  .note.n3{display:none}
+}
+</style>
+</head>
+<body>
+<div class="press">
+  <div class="ink ink-pink" id="drum">
+    <div class="art">
+      <div class="shot">
+        <img src="/demos/assets/riso-subject.png" alt="" />
+        <span class="tint"></span>
+      </div>
+
+      <h1 class="head">
+        <span>TWO INKS</span>
+        <span><em class="knock" style="font-style:normal">ONE PASS</em></span>
+        <span><em class="turn" style="font-style:normal">OFF</em> REGISTER</span>
+        <span class="push">ON PURPOSE</span>
+      </h1>
+      <span class="rule"></span>
+
+      <p class="strap">
+        Second floor &middot; doors twenty hundred &middot; no list, no guest list, no list<br />
+        Two drums, one sheet, no fourth colour &middot; take one from the stack by the stairs
+      </p>
+
+      <p class="edge">Printed both sides &mdash; edition of two hundred &mdash; uncoated 120gsm</p>
+
+      <span class="reg tl"><i></i></span>
+      <span class="reg tr"><i></i></span>
+      <span class="reg bl"><i></i></span>
+      <div class="bars" aria-hidden="true"><i></i><i class="half"></i><i class="quarter"></i></div>
+
+      <div class="marks only-blue" aria-hidden="true">
+        <svg class="m1" viewBox="0 0 200 150"><path d="M6 140 C 44 130, 60 96, 74 62 C 82 41, 96 22, 128 12" stroke-width="4"/><path d="M128 12 L 104 20 M128 12 L 130 36" stroke-width="4"/></svg>
+        <svg class="m2" viewBox="0 0 250 120"><ellipse cx="126" cy="60" rx="116" ry="46" stroke-width="4" transform="rotate(-4 126 60)"/><ellipse cx="126" cy="60" rx="108" ry="39" stroke-width="2.5" transform="rotate(3 126 60)"/></svg>
+        <svg class="m3" viewBox="0 0 200 130"><path d="M192 12 C 150 26, 128 58, 106 92 C 96 108, 74 118, 40 118" stroke-width="4"/><path d="M40 118 L 66 108 M40 118 L 64 128" stroke-width="4"/><path d="M8 10 L 60 46 M60 10 L 8 46" stroke-width="3.5"/></svg>
+        <span class="note n1">trap it 3pt</span>
+        <span class="note n3">let it bleed</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="halftone" aria-hidden="true"></span>
+  <span class="fibre" aria-hidden="true"></span>
+</div>
+
+<a class="heft-back" href="/#work">&#8592; BACK</a>
+<script src="/demos/back.js"></script>
+<script>
+// The second drum is the same artwork again, printed in the other ink and a few
+// pixels out. Cloning it is the whole trick — nothing is drawn twice by hand.
+(function () {
+  var pink = document.getElementById("drum");
+  var blue = pink.cloneNode(true);
+  blue.id = "";
+  blue.className = "ink ink-blue";
+  blue.setAttribute("aria-hidden", "true");
+  pink.parentNode.insertBefore(blue, pink);
+  // marker annotation goes down in one ink only, like a pen over the print
+  var strip = pink.querySelector(".only-blue");
+  if (strip) strip.remove();
+  // if the plate never arrived, print a flat block of the right size instead
+  blue.querySelectorAll("img").forEach(function (img) {
+    img.addEventListener("error", swap);
+    if (img.complete && img.naturalWidth === 0) swap.call(img);
+  });
+  pink.querySelectorAll("img").forEach(function (img) {
+    img.addEventListener("error", swap);
+    if (img.complete && img.naturalWidth === 0) swap.call(img);
+  });
+  function swap() {
+    var box = document.createElement("span");
+    box.className = "shot-fallback";
+    box.style.display = "block";
+    this.replaceWith(box);
+  }
+})();
+</script>
+</body>
+</html>

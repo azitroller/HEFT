@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEFT — Message received</title>
+    <meta name="description" content="Your message reached us. We answer the phone." />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href="/fonts/Tanker-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/MartianMono-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/fonts.css" />
+    <style>
+      /* CONTACT's still world extends here: bare concrete, nothing falls,
+         nothing eases. One Tanker line, bolted, and the way back. */
+      html,
+      body {
+        overflow-x: clip;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+      .room {
+        position: relative;
+        width: 100%;
+        padding: 12vh 6vw;
+      }
+      .thanks-head {
+        position: relative;
+        display: inline-block;
+        margin: 0;
+        font-family: var(--face-display);
+        font-size: clamp(4rem, 15vw, 14rem);
+        line-height: 0.82;
+        letter-spacing: var(--track-display);
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .bolt {
+        position: absolute;
+        font-family: var(--face-mono);
+        font-size: var(--size-annotation);
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        color: var(--draft);
+        white-space: nowrap;
+      }
+      .b-tl {
+        top: -1.5em;
+        left: 0;
+      }
+      .b-tr {
+        top: -1.5em;
+        right: -0.5em;
+      }
+      .b-bl {
+        bottom: -1.3em;
+        left: 0;
+      }
+      .b-br {
+        bottom: -1.3em;
+        right: -0.5em;
+      }
+      .thanks-line {
+        margin: 8vh 0 0;
+        max-width: 44rem;
+        font-family: var(--face-mono);
+        font-size: var(--size-label);
+        line-height: 2;
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .thanks-back {
+        display: inline-block;
+        margin-top: 6vh;
+        padding: 1.15em 2.6em;
+        background: var(--ink);
+        color: var(--substrate);
+        font-family: var(--face-mono);
+        font-size: var(--size-label);
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow: inset 0 0 0 3px var(--ink);
+      }
+      .thanks-back:hover {
+        box-shadow: inset 0 0 0 3px var(--safety);
+      }
+      .thanks-note {
+        margin: 10vh 0 0;
+        font-family: var(--face-mono);
+        font-size: var(--size-annotation);
+        letter-spacing: var(--track-mono);
+        text-transform: uppercase;
+        color: var(--draft);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="room">
+      <h1 class="thanks-head">
+        LANDED
+        <span class="bolt b-tl" aria-hidden="true">BOLTED</span>
+        <span class="bolt b-tr" aria-hidden="true">BOLTED</span>
+        <span class="bolt b-bl" aria-hidden="true">BOLTED</span>
+        <span class="bolt b-br" aria-hidden="true">BOLTED</span>
+      </h1>
+
+      <p class="thanks-line">
+        Your message is in. We read everything and we answer the phone. Expect a
+        reply inside one working day.
+      </p>
+
+      <a class="thanks-back" href="/">&#8592; BACK TO HEFT</a>
+
+      <p class="thanks-note">NOTHING FALLS HERE.</p>
+    </main>
+  </body>
+</html>

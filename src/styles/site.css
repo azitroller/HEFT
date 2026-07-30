@@ -1,0 +1,1420 @@
+/* HEFT — page styles. No transitions, no keyframes, no gradients, no radius
+   above 2px. Motion belongs to the physics world. */
+
+html,
+body {
+  overflow-x: clip; /* no horizontal scroll at any width */
+}
+
+/* Lenis guard: it must own smoothing; native smooth-behavior would fight it */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* --- hero --- */
+
+#hero {
+  position: relative;
+  height: 100vh;
+}
+
+#wordmark {
+  margin: 0;
+}
+
+.hero-letter {
+  font-family: var(--face-display);
+  line-height: 0.74;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-subline {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* JS present: physics layout. Letters are absolute bodies parked far offscreen
+   until the sim places them (no flash; text stays crawlable in the DOM). */
+html.js #wordmark {
+  font-size: 0;
+}
+html.js .hero-letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-200vw, -200vh, 0);
+  will-change: transform;
+  z-index: 2; /* the sub-line bar draws above these */
+}
+html.js .hero-subline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-200vw, -200vh, 0);
+  /* solid ink bar, substrate text — lands across the wordmark, legible over the
+     black letterforms (substrate knocked out of ink) */
+  background: var(--ink);
+  color: var(--substrate);
+  padding: 0.5em 0.7em;
+  white-space: nowrap;
+  will-change: transform;
+  z-index: 6; /* above every letter — never hidden behind them */
+}
+
+/* No JS (or physics failed): a plain, readable HEFT + sub-line in normal flow. */
+html:not(.js) #hero {
+  height: auto;
+  padding: 10vh 6vw 6vh;
+}
+html:not(.js) #wordmark {
+  font-size: clamp(4rem, 22vw, 13rem);
+  line-height: 0.8;
+}
+html:not(.js) .hero-subline {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.annotation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+  will-change: transform;
+  z-index: 3;
+}
+
+/* --- the shaft: dense sections separated by runs of bare concrete --- */
+
+.section {
+  position: relative;
+  height: 150vh;
+}
+
+/* Bare concrete between sections — emptiness is deliberate pacing. Depth tags
+   rest in it like marginalia in a testing report. */
+.spacer {
+  position: relative;
+  height: 80vh;
+}
+
+.depth-tag {
+  position: absolute;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Bodies dropped into a section start parked offscreen until their physics
+   body exists (no flash; text stays crawlable in the DOM). */
+.section-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-200vw, -200vh, 0);
+  will-change: transform;
+}
+
+/* No-JS readable content for the physics sections; hidden once JS enhances. */
+.fallback {
+  padding: 10vh 6vw;
+  font-family: var(--face-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.fallback h2 {
+  margin: 0 0 1rem;
+  font-family: var(--face-display);
+  font-size: clamp(3rem, 12vw, 8rem);
+  line-height: 0.8;
+  letter-spacing: var(--track-display);
+}
+.fallback ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fallback li {
+  margin: 0.4rem 0;
+}
+.fallback a {
+  color: var(--ink);
+}
+.fallback p {
+  margin: 0.6rem 0;
+  font-size: var(--size-label);
+  max-width: 40rem;
+}
+.fallback-aside {
+  font-family: var(--face-aside);
+  font-style: italic;
+  text-transform: none;
+}
+html.js .fallback {
+  display: none;
+}
+
+.section-head {
+  margin: 0;
+  font-family: var(--face-display);
+  line-height: 0.74;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  /* lower stacking layer — RATES price bars draw above this */
+  z-index: 1;
+}
+
+/* --- WORK: the deck. Five plates clipped to a gantry rail. ------------
+   Base rules here are the no-JS / reduced-motion strip: the plates sit in a
+   normal row that scrolls horizontally, hung at their real uneven heights and
+   angles, and every plate is a working link. deck.ts takes the same markup and
+   drives it as a looping rail with momentum. */
+
+.deck {
+  height: 130vh;
+}
+
+.deck-stage {
+  --plate-w: min(30vw, 460px);
+  position: absolute;
+  /* sections.ts measures the WORK headline and sets --gantry-y so the rail hangs
+     clear of the letterforms; the percentage is only the compact fallback */
+  top: var(--gantry-y, 40%);
+  left: 0;
+  width: 100%;
+}
+
+/* the gantry the plates hang from: a rule with regulation tick marks */
+.deck-gantry {
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+}
+.deck-gantry::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6'%3E%3Crect x='0' y='0' width='1' height='6' fill='%23101010'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+.deck-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  /* matches PITCH in deck.ts, so the static strip is pitched like the live rail */
+  gap: calc(var(--plate-w) * 0.52);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.deck-hanger {
+  flex: 0 0 var(--plate-w);
+  width: var(--plate-w);
+}
+
+.deck-swing {
+  transform-origin: 50% 0;
+}
+
+/* the clip that holds the plate to the rail, and the wire it hangs on */
+.deck-clip {
+  display: block;
+  width: 22px;
+  height: 9px;
+  margin: -4px auto 0;
+  background: var(--ink);
+}
+.deck-wire {
+  display: block;
+  width: 2px;
+  height: 30px;
+  margin: 0 auto;
+  background: var(--ink);
+}
+
+/* Uneven hang / uneven angle. Mirrored in deck.ts (WIRE_PX / BASE_DEG) so the
+   live rail hangs identically to this static strip. */
+.deck-hanger:nth-child(1) .deck-wire { height: 30px; }
+.deck-hanger:nth-child(2) .deck-wire { height: 74px; }
+.deck-hanger:nth-child(3) .deck-wire { height: 14px; }
+.deck-hanger:nth-child(4) .deck-wire { height: 58px; }
+.deck-hanger:nth-child(5) .deck-wire { height: 40px; }
+.deck-hanger:nth-child(6) .deck-wire { height: 66px; }
+.deck-hanger:nth-child(1) .deck-swing { transform: rotate(-2.1deg); }
+.deck-hanger:nth-child(2) .deck-swing { transform: rotate(1.4deg); }
+.deck-hanger:nth-child(3) .deck-swing { transform: rotate(-0.8deg); }
+.deck-hanger:nth-child(4) .deck-swing { transform: rotate(2.6deg); }
+.deck-hanger:nth-child(5) .deck-swing { transform: rotate(-1.7deg); }
+.deck-hanger:nth-child(6) .deck-swing { transform: rotate(0.9deg); }
+
+.deck-plate {
+  display: block;
+  background: var(--ink);
+  padding: 6px 6px 0;
+  text-decoration: none;
+  outline-offset: -3px;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The preview window. Solid ink until deck.ts mounts the demo into it. Nothing
+   over the plate face takes pointer events — the plate itself is the target, so
+   a tap can never be swallowed by the preview or its wrapper. */
+.deck-view {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink);
+  pointer-events: none;
+}
+.deck-view iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.deck-label {
+  display: block;
+  padding: 0.85em 0.3em 0.95em;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--substrate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hover / focus: the plate lifts (spring, in deck.ts) and takes a safety edge */
+.deck-plate:hover,
+.deck-plate:focus-visible {
+  outline: 3px solid var(--safety);
+}
+
+/* the rail's own drafting-blue annotations, dropped as LIGHT bodies */
+.deck-tag {
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+  padding: 2px 4px;
+  pointer-events: none;
+}
+
+/* Live rail: the row becomes a loop of absolutely-placed hangers that deck.ts
+   positions each frame. Nothing scrolls — the rail is spun, not scrolled. */
+html.js:not(.reduced) .deck-rail {
+  display: block;
+  position: relative;
+  height: 0;
+  overflow: visible;
+  touch-action: pan-y; /* horizontal is ours; the page still scrolls vertically */
+  cursor: grab;
+}
+html.js:not(.reduced) .deck-stage.dragging .deck-rail {
+  cursor: grabbing;
+}
+html.js:not(.reduced) .deck-hanger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* parked offscreen until the first frame places it — no flash of a stack */
+  transform: translate3d(-200vw, 0, 0);
+  will-change: transform;
+}
+html.js:not(.reduced) .deck-swing,
+html.js:not(.reduced) .deck-plate {
+  will-change: transform;
+}
+
+/* Reduced motion: no momentum and no sway — the rail is simply a static strip
+   with all five plates on it, scrolled horizontally the normal way. The rest of
+   the section (headline, tags) still renders in its pre-settled landed state,
+   so the geometry stays exactly as the live one. */
+html.reduced .deck-rail,
+html:not(.js) .deck-rail {
+  padding: 0 6vw 1.5rem;
+}
+html.reduced .deck-stage {
+  /* the measured clearance applies here too — a static rail must clear the
+     headline exactly as the live one does; 44% is only the compact fallback */
+  top: var(--gantry-y, 44%);
+}
+
+/* No JS: the whole shaft collapses to a plain document, so the deck does too. */
+html:not(.js) .deck {
+  height: auto;
+}
+html:not(.js) .deck-stage {
+  position: relative;
+  top: 0;
+  padding: 2vh 0 6vh;
+}
+
+/* --- the takeover: a plate grown to fill the viewport ---------------- */
+
+.deck-takeover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ink);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* Once grown, the panel drops its transform and its layer hint: inset:0 with no
+   transform is exactly the viewport, so the demo renders 1:1, edge to edge. */
+.deck-takeover.full {
+  will-change: auto;
+}
+.deck-takeover iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* stepping demo to demo is a cut through the ink panel, never a crossfade */
+  transition: opacity 90ms linear;
+}
+/* the page underneath is frozen while a demo is up */
+html.deck-open,
+html.deck-open body {
+  overflow: hidden;
+}
+
+/* --- overlay controls: the only Heft inside the full view ------------
+   A sibling of the panel, so it never scales up with it, and always above the
+   demo. Ink chips with substrate type, which read on brushed charcoal, riso
+   paper, newsprint, lacquer green and blown-out photocopy alike. */
+.deck-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  pointer-events: none;
+}
+.deck-hud-corner {
+  position: absolute;
+  left: var(--gap-3);
+  bottom: var(--gap-3);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+}
+.deck-hud-btn {
+  pointer-events: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--substrate);
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.85em 1em;
+  cursor: pointer;
+}
+.deck-hud-btn:hover {
+  background: var(--safety);
+  color: var(--ink);
+}
+.deck-hud-btn:focus-visible {
+  outline: 2px solid var(--safety);
+  outline-offset: 2px;
+}
+.deck-hud-count {
+  pointer-events: none;
+  background: var(--ink);
+  color: #8ea2ec; /* the established on-ink legibility tint */
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  padding: 0.85em 0.8em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.deck-hud-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1.1em 0.85em;
+  font-size: var(--size-label);
+  letter-spacing: 0;
+}
+.deck-hud-prev {
+  left: 0;
+}
+.deck-hud-next {
+  right: 0;
+}
+
+@media (max-width: 720px) {
+  .deck-hud-corner {
+    left: var(--gap-2);
+    bottom: var(--gap-2);
+  }
+  .deck-hud-arrow {
+    padding: 0.9em 0.6em;
+  }
+}
+
+/* --- STYLES: specimen plates --- */
+
+.plate {
+  display: block;
+  /* NOTE: no `position` here. `.section-body` already makes this absolute (and
+     that is also what contains the face and label below). Declaring
+     `position: relative` on `.plate` silently beats `.section-body` — same
+     specificity, later in the file — which drops the plates back into normal
+     flow and stacks them a plate-height apart while the physics transform just
+     offsets them from there. */
+  overflow: hidden; /* the still is cropped to the plate's shape */
+  background: var(--ink);
+  color: var(--substrate);
+  text-decoration: none;
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  cursor: grab;
+  outline-offset: -3px;
+}
+
+/* the specimen's own still, filling the plate face */
+.plate .plate-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* solid ink bar so the designation reads over any part of the photograph */
+.plate .plate-num {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  background: var(--ink);
+  color: var(--substrate);
+  padding: 0.85em 1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* hover / focus: edged in safety yellow, "look here / interact here" */
+.plate:hover,
+.plate:focus-visible {
+  outline: 3px solid var(--safety);
+}
+
+.plate:active {
+  cursor: grabbing;
+}
+
+/* LIGHT tags that ride on plates / numbers */
+.rider-tag {
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+  padding: 2px 4px;
+  /* clicks fall through to the plate the tag rides on */
+  pointer-events: none;
+}
+
+/* --- RATES --- */
+
+.rate-num {
+  margin: 0;
+  font-family: var(--face-display);
+  line-height: 0.8;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the price lands on a solid ink bar and sits ABOVE the RATES headline, so it
+   stays legible wherever it crosses the type (substrate knocked out of ink) */
+.rate-num.price-bar {
+  background: var(--ink);
+  color: var(--substrate);
+  padding: 0.12em 0.28em;
+  z-index: 6;
+}
+
+.rate-line {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+html.js .rate-line {
+  background: var(--ink);
+  color: var(--substrate);
+  padding: 0.5em 0.7em;
+  z-index: 6;
+}
+
+.rate-aside {
+  margin: 0;
+  font-family: var(--face-aside);
+  font-style: italic;
+  font-size: var(--size-aside);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* --- CONTACT: the still room. Static, never physics. --- */
+
+.contact {
+  /* room for the form below the links; still one static, bolted room */
+  height: 190vh;
+}
+
+.contact-inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* JS hard-cuts it in when the section enters view (≤80ms, per charter). Without
+   JS it is simply visible — never a blank section. */
+html.js .contact-inner {
+  opacity: 0;
+  transition: opacity 80ms linear;
+}
+html.js .contact-inner.revealed {
+  opacity: 1;
+}
+
+.contact-head {
+  position: absolute;
+  top: 16vh;
+  left: 6vw;
+  margin: 0;
+  font-family: var(--face-display);
+  font-size: clamp(6rem, 22vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.contact-link {
+  position: absolute;
+  left: 7vw;
+  font-family: var(--face-mono);
+  font-size: clamp(1.4rem, 4.5vw, 3.2rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  padding: var(--gap-2) 0;
+}
+
+.contact-link:nth-of-type(1) {
+  top: 58vh;
+}
+.contact-link:nth-of-type(2) {
+  top: 72vh;
+}
+
+/* hover: safety-yellow underline, nothing else */
+.contact-link:hover,
+.contact-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--safety);
+}
+
+.contact-line {
+  position: absolute;
+  top: 88vh;
+  left: 7vw;
+  margin: 0;
+  max-width: 86vw;
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* --- CONTACT form: static, level, bolted. Nothing here moves. ---------
+   Bare fields: no boxes, no fills, no radius — a 2px ink rule under each,
+   substrate ground, ink text. The still room's rules apply throughout. */
+.contact-form {
+  position: absolute;
+  top: 102vh;
+  left: 7vw;
+  width: min(46rem, 86vw);
+}
+
+/* Honeypot: present for Netlify, never shown and never focusable. Scoped to
+   .contact-form so it outspecifies the `.contact-form label` rule below —
+   a bare `.form-hp` loses to it and the trap becomes visible. */
+.contact-form .form-hp {
+  display: none;
+}
+
+.contact-form .field {
+  position: relative;
+  margin-bottom: var(--gap-4);
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: var(--gap-2);
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.35em 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--face-mono);
+  font-size: clamp(1rem, 1.9vw, 1.5rem);
+  letter-spacing: 0.02em;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* focus: square safety ring, and the rule under the field turns safety too */
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--safety);
+  outline-offset: 4px;
+  border-bottom-color: var(--safety);
+}
+
+/* the send control: a solid ink slab, sized like a physical button */
+.form-send {
+  display: inline-block;
+  margin: var(--gap-2) 0 0;
+  padding: 1.15em 2.6em;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--substrate);
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px var(--ink);
+  will-change: transform;
+}
+.form-send:hover {
+  box-shadow: inset 0 0 0 3px var(--safety);
+}
+.form-send:focus-visible {
+  outline: 2px solid var(--safety);
+  outline-offset: 3px;
+}
+
+/* bolted at the corners, like everything else in this room */
+.form-bolt-tl {
+  top: -1.6em;
+  left: 0;
+}
+.form-bolt-tr {
+  top: -1.6em;
+  right: 0;
+}
+.form-bolt-bl {
+  bottom: -1.8em;
+  left: 0;
+}
+.form-bolt-br {
+  bottom: -1.8em;
+  right: 0;
+}
+
+@media (max-width: 640px) {
+  .contact-form {
+    top: 104vh;
+    width: 86vw;
+  }
+}
+
+/* No JS: the form sits in normal flow with the rest of the still room. */
+html:not(.js) .contact-form {
+  position: static;
+  margin-top: 12vh;
+  width: min(46rem, 88vw);
+}
+
+.draft-mark {
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  color: var(--draft);
+  vertical-align: super;
+  margin-left: 0.4em;
+}
+
+/* bolt annotations, drafting blue, pinned at corners */
+.bolt {
+  position: absolute;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+}
+
+.link-bolt {
+  position: static;
+  margin-left: 0.6em;
+  vertical-align: middle;
+}
+
+.bolt-note {
+  top: 8vh;
+  left: 6vw;
+}
+
+.contact-head {
+  /* establish a positioning context for the corner bolts */
+}
+.bolt-tl {
+  top: -1.4em;
+  left: 0;
+}
+.bolt-tr {
+  top: -1.4em;
+  right: -0.5em;
+}
+.bolt-bl {
+  bottom: -1.2em;
+  left: 0;
+}
+.bolt-br {
+  bottom: -1.2em;
+  right: -0.5em;
+}
+
+/* --- WHO WE ARE: full-bleed duotoned skyline + solid ink-bar copy ----
+   A settled section (identical in every motion mode); only whether the video
+   plays changes. A lightened drafting blue is used where text must read on ink
+   (prompt-sanctioned legibility tint, not a new palette colour). */
+#whoweare {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden; /* clip the video strictly to the section bounds */
+  background: var(--substrate);
+  isolation: isolate; /* keep the grain's blend inside this section */
+}
+.who-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  /* never native colour: crushed duotone (dark ink skyline, pale concrete haze)
+     then a firmer contrast push toward the two extremes */
+  filter: url(#heft-duotone) contrast(1.22);
+}
+/* printed-surface grain over the duotone (feTurbulence noise, low opacity) */
+.who-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+.who-copy {
+  position: relative;
+  z-index: 2;
+  padding: 13vh 6vw 15vh;
+  max-width: 48rem;
+}
+/* the settled composition may sit slightly askew (it does not move here) */
+.who-copy > * {
+  transform-origin: left center;
+}
+.who-head {
+  margin: 0 0 3.5vh;
+}
+.who-line {
+  margin: 0 0 1rem;
+}
+.who-copy > *:nth-child(odd) {
+  transform: rotate(-0.7deg);
+}
+.who-copy > *:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+/* solid ink bars, text knocked out — the skyline never shows through the text */
+.who-head .bar,
+.who-line .bar {
+  background: var(--ink);
+  color: var(--substrate);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-transform: uppercase;
+}
+.who-head .bar {
+  font-family: var(--face-display);
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: var(--track-display);
+  padding: 0.04em 0.22em;
+}
+.who-line .bar {
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  line-height: 2.1; /* space so cloned bars don't overlap across wraps */
+  letter-spacing: var(--track-mono);
+  padding: 0.3em 0.42em;
+}
+/* the one link: lightened drafting blue for contrast on ink, safety underline */
+.silicon-link {
+  color: #8ea2ec;
+  text-decoration: none;
+}
+.silicon-link:hover,
+.silicon-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--safety);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* affiliations — a stamped ink credentials panel; marks knocked out to light */
+.who-affil {
+  display: inline-flex;
+  gap: 2.6rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 5vh;
+  padding: 1.4rem 1.8rem;
+  background: var(--ink);
+}
+.affil-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.affil-label {
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: #8ea2ec;
+}
+.affil-marks {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+}
+.affil-mark {
+  display: inline-flex;
+  color: var(--substrate); /* inlined SVGs are fill: currentColor */
+}
+.affil-mark svg {
+  display: block;
+  height: 2.2rem;
+  width: auto;
+  fill: currentColor;
+}
+.affil-mark[data-logo*="rice"] svg {
+  height: 3rem;
+}
+.affil-mark[data-logo*="Silicon"] svg {
+  height: 2.6rem;
+}
+
+/* --- PARTNER callout: an annotation on a spec drawing ------------------
+   Ink chip, substrate mono, a thin straight leader running left to a square
+   node that lands on the Silicon mark. No radius, no bubble tail, no curve. */
+.affil-partner {
+  position: relative;
+}
+
+/* Safety yellow is the charter's "look here" colour, and this is the one place
+   in WHO WE ARE that has to be pointed at: over the dark skyline an ink leader
+   was invisible, so the whole apparatus — bracket, leader, terminator, chip
+   edge — is drawn in safety so it reads as one connected element. The chip's
+   ink fill and its type are untouched. */
+.affil-partner .affil-mark {
+  position: relative;
+}
+/* a hairline bracket around the Silicon mark ONLY, so there is no doubt which
+   of the three marks is being indicated */
+.affil-partner .affil-mark::before {
+  content: "";
+  position: absolute;
+  inset: -9px -11px;
+  border: 1px solid var(--safety);
+  pointer-events: none;
+}
+
+.who-callout {
+  position: absolute;
+  /* short, unambiguous run to the mark rather than a long ambiguous gap */
+  left: calc(100% + 30px);
+  bottom: 0.55rem;
+  z-index: 4; /* above the video, like the rest of the copy layer */
+  display: block;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--substrate);
+  padding: 0.7em 0.9em;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  /* safety edge at rest, so the chip and its leader read as one element */
+  box-shadow: inset 0 0 0 2px var(--safety);
+  will-change: transform;
+}
+
+/* the leader: a straight safety rule from the chip back to the mark */
+.who-callout-leader {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 30px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--safety);
+}
+/* terminator: a safety arrowhead where the leader meets the bracketed mark */
+.who-callout-leader::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin-top: -5px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 9px solid var(--safety);
+}
+
+.who-callout:hover,
+.who-callout:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--safety);
+}
+
+/* Narrow: there is no room to the right of the credentials panel, so the chip
+   drops below it and the leader stands up to the mark instead. */
+@media (max-width: 1000px) {
+  .who-callout {
+    left: 0;
+    bottom: auto;
+    top: calc(100% + 38px);
+    white-space: normal;
+    max-width: 15rem;
+  }
+  .who-callout-leader {
+    right: auto;
+    left: 1.2rem;
+    top: auto;
+    bottom: 100%;
+    width: 2px;
+    height: 38px;
+    margin-top: 0;
+  }
+  /* the arrowhead turns to point up at the mark */
+  .who-callout-leader::after {
+    right: auto;
+    left: 50%;
+    top: -1px;
+    margin-top: 0;
+    margin-left: -5px;
+    border-top: none;
+    border-bottom: 9px solid var(--safety);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+  }
+}
+
+/* kept void annotations — ink chips so they read over the busy skyline */
+.who-tag-fall,
+.who-tag-depth {
+  position: absolute;
+  z-index: 2;
+  background: var(--ink);
+  color: #8ea2ec;
+  padding: 0.3em 0.5em;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.who-tag-fall {
+  right: 6vw;
+  top: 13vh;
+  transform: rotate(-3deg);
+}
+.who-tag-depth {
+  right: 8vw;
+  bottom: 12vh;
+  transform: rotate(2deg);
+}
+
+/* --- PIANO VOID: a falling cascade, RATES → CONTACT ------------------ */
+
+/* Base = decorative flow (no-JS): the five objects simply stack in the void. */
+#pianovoid {
+  position: relative;
+}
+.piano-stage {
+  position: relative;
+  padding: 12vh 6vw;
+}
+.fall-wrap {
+  display: block;
+  width: min(40vw, 280px);
+  margin: 0 auto 3vh;
+}
+.fall-obj {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pv-tag-depth,
+.pv-tag-note {
+  position: absolute;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  white-space: nowrap;
+}
+.pv-tag-depth {
+  left: 7vw;
+  top: 16%;
+  transform: rotate(3deg);
+}
+.pv-tag-note {
+  right: 8vw;
+  bottom: 18%;
+  transform: rotate(-2deg);
+}
+
+/* JS present: objects are absolutely placed (piano.ts sets width/left/transform
+   from each wrapper's data-* — live scrub or a reduced frozen cascade). */
+html.js .fall-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  will-change: transform, filter;
+}
+html.js .fall-wrap .fall-obj {
+  width: 100%;
+  margin: 0;
+  will-change: transform;
+}
+html.js .pv-tag-depth,
+html.js .pv-tag-note {
+  z-index: 3;
+}
+
+/* live: a tall pinned shaft with room for five objects to read individually */
+html.js:not(.reduced) #pianovoid {
+  height: 270vh; /* ~2.7 viewport heights */
+}
+html.js:not(.reduced) .piano-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* reduced: a tall static void holding the frozen staggered cascade */
+html.reduced #pianovoid {
+  min-height: 160vh;
+}
+html.reduced .piano-stage {
+  height: 160vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* --- footer: static, CONTACT's still-world rules extend here --------- */
+.site-footer {
+  padding: 8vh 6vw 10vh;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.site-footer a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration-color: var(--safety);
+  text-decoration-thickness: 3px;
+}
+.footer-partner,
+.footer-copy {
+  margin: 0;
+}
+.footer-copy {
+  color: var(--draft);
+}
+
+/* --- slab navigation micro-world --- */
+
+#nav-pile {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: min(430px, 46vw);
+  height: 34vh;
+  z-index: 10;
+  overflow: visible;
+  touch-action: none;
+}
+
+.nav-slab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* parked below-left until the sim drops it into the pile */
+  transform: translate3d(-200vw, 200vh, 0);
+  background: var(--ink);
+  color: var(--substrate);
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  padding: 0.9em 1.4em;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav-slab.grabbed {
+  outline: 3px solid var(--safety);
+  outline-offset: -3px;
+}
+
+/* Printed instruction on the machine: a static label by the pile. Shown by
+   nav.ts only in the interactive (non-reduced) world; text becomes FLICK on
+   touch. Never under reduced-motion or no-JS (there is nothing to throw). */
+#nav-cue {
+  position: fixed;
+  left: var(--gap-4);
+  bottom: 33vh;
+  z-index: 11;
+  display: none;
+  /* ink chip so the nav cue stays legible over the WHO WE ARE video too */
+  background: var(--ink);
+  color: #8ea2ec;
+  padding: 0.35em 0.55em;
+  font-family: var(--face-mono);
+  font-size: var(--size-annotation);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html.js #nav-cue.show {
+  display: block;
+}
+
+/* --- INDEX: keyboard nav --- */
+
+#index-toggle {
+  position: fixed;
+  right: var(--gap-3);
+  bottom: var(--gap-3);
+  z-index: 11;
+  background: none;
+  border: none;
+  padding: var(--gap-1) var(--gap-2);
+  font-family: var(--face-mono);
+  font-size: var(--size-label);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--draft);
+  cursor: pointer;
+}
+
+#index-dialog {
+  border: 2px solid var(--ink);
+  background: var(--substrate);
+  color: var(--ink);
+  padding: var(--gap-4);
+  min-width: 14rem;
+}
+
+#index-dialog::backdrop {
+  background: transparent;
+}
+
+#index-dialog ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+}
+
+#index-dialog a {
+  display: block;
+  font-family: var(--face-mono);
+  font-size: var(--size-body);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  padding: var(--gap-1) var(--gap-2);
+}
+
+#index-dialog a:hover {
+  background: var(--ink);
+  color: var(--substrate);
+}
+
+/* No JS: the toggle can't open anything, so show the destinations as a plain
+   fixed list — the site stays navigable. */
+html:not(.js) #index-toggle {
+  display: none;
+}
+html:not(.js) #index-dialog {
+  display: block;
+  position: fixed;
+  right: var(--gap-3);
+  bottom: var(--gap-3);
+  margin: 0;
+}
+
+/* No JS: collapse the tall physics shaft into a normal readable document — no
+   giant blank runs, contact content in flow, decorative marginalia dropped. */
+html:not(.js) .spacer,
+html:not(.js) .bolt {
+  display: none;
+}
+html:not(.js) .section,
+html:not(.js) .contact {
+  height: auto;
+}
+html:not(.js) .contact-inner {
+  position: static;
+  padding: 8vh 6vw;
+}
+html:not(.js) .contact-head {
+  position: static;
+  font-size: clamp(3rem, 12vw, 8rem);
+}
+html:not(.js) .contact-link {
+  position: static;
+  display: block;
+}
+html:not(.js) .contact-line {
+  position: static;
+  margin-top: 1.5rem;
+}
+
+/* --- mobile: compress the concrete runs so pacing survives without dead scroll,
+       and keep the pile / cue clear of the smaller viewport --- */
+@media (max-width: 720px) {
+  /* one plate at a time, with its neighbours just breaking the edges */
+  .deck-stage {
+    --plate-w: 74vw;
+    top: 44%;
+  }
+  .deck {
+    height: 115vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .spacer {
+    height: 42vh;
+  }
+  #nav-pile {
+    width: min(320px, 60vw);
+    height: 30vh;
+  }
+  #nav-cue {
+    bottom: 29vh;
+  }
+}

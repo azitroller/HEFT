@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Broadsheet — Body / Main Content</title>
+<script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
+<link rel="stylesheet" href="/demos/back.css" />
+<style>
+@font-face{font-family:"Garamond";src:url("/demos/fonts/EBGaramond-Roman.woff2") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"Garamond";src:url("/demos/fonts/EBGaramond-Italic.woff2") format("woff2");font-style:italic;font-weight:400 600;font-display:block}
+@font-face{font-family:"Fraktur";src:url("/demos/fonts/UnifrakturMaguntia.woff2") format("woff2");font-display:block}
+
+:root{
+  --news:#e4dcc5;      /* aged cream newsprint */
+  --news-lo:#d8cfb4;
+  --ink:#26211a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--news-lo)}
+body{
+  font-family:"Garamond",Georgia,serif;color:var(--ink);
+  background:var(--news);
+}
+
+/* stock: uneven tone, foxing, and fibre. Everything sits under the type. */
+.stock{position:fixed;inset:0;pointer-events:none;z-index:3}
+.stock::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(38vw 30vw at 12% 14%, rgba(120,96,50,.10), transparent 62%),
+    radial-gradient(30vw 26vw at 88% 42%, rgba(120,96,50,.09), transparent 60%),
+    radial-gradient(46vw 34vw at 60% 96%, rgba(96,78,42,.11), transparent 64%),
+    radial-gradient(9vw 7vw at 31% 63%, rgba(126,88,36,.13), transparent 68%);
+  mix-blend-mode:multiply;
+}
+.stock::after{
+  content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size:240px 240px;opacity:.26;mix-blend-mode:multiply;
+}
+
+.sheet{position:relative;z-index:1;max-width:1560px;margin:0 auto;padding:26px 34px 60px}
+
+/* everything printed carries a little bleed into the paper */
+.sheet,.sheet *{text-shadow:0 0 .55px currentColor}
+
+/* ------------------------------------------------------- rules */
+.rule{background:var(--ink)}
+.r-hair{height:1px}
+.r-thin{height:2px}
+.r-thick{height:5px}
+.r-pair{height:1px;box-shadow:0 4px 0 var(--ink)}
+.gap{height:5px}
+.gap-lg{height:9px}
+
+/* ------------------------------------------------------- masthead */
+.masthead{text-align:center}
+.title{
+  font-family:"Fraktur",serif;font-size:clamp(3.4rem,9.4vw,9rem);line-height:.96;
+  margin:.1em 0 .06em;letter-spacing:.012em;
+}
+.dateline{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;
+  font-variant:small-caps;font-size:13px;letter-spacing:.09em;padding:6px 2px;
+}
+.dateline em{font-style:italic;font-variant:normal;letter-spacing:.02em}
+.motto{font-style:italic;font-size:13.5px;letter-spacing:.02em;padding:5px 0 6px}
+
+/* ------------------------------------------------------- deck heads */
+/* the banner head runs the full measure, the way a broadsheet sets it — no
+   margins of white either side of the deck stack */
+.decks{text-align:center;padding:16px 0 4px}
+.decks h1{
+  margin:0;font-size:clamp(2.1rem,4.5vw,4.1rem);line-height:1.02;font-weight:700;
+  letter-spacing:-.008em;text-transform:uppercase;
+}
+.decks h2{margin:0;font-size:clamp(1rem,1.85vw,1.62rem);font-weight:400;font-style:italic;line-height:1.22}
+.decks h3{margin:0;font-size:clamp(.86rem,1.2vw,1.14rem);font-weight:400;font-variant:small-caps;letter-spacing:.17em}
+.decks .rule{margin:8px auto;width:min(620px,64%)}
+.decks .rule.narrow{width:min(260px,28%)}
+.byline{font-variant:small-caps;font-size:12px;letter-spacing:.13em;padding-top:7px}
+
+/* ------------------------------------------------------- columns */
+.body{
+  columns:6;column-gap:20px;column-rule:1px solid rgba(38,33,26,.5);
+  padding-top:14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+  font-size:10.5px;line-height:1.29;letter-spacing:.002em;
+  orphans:2;widows:2;
+}
+.body p{margin:0;text-indent:1.1em}
+.body p.lead{text-indent:0}
+.body p+p{margin-top:0}
+
+/* small-caps subheads, centred in column, the old way */
+.body h4{
+  margin:.85em 0 .3em;font-size:10.5px;font-weight:400;font-variant:small-caps;
+  letter-spacing:.13em;text-align:center;text-indent:0;
+}
+.body h4::before,.body h4::after{content:"\2014";opacity:.65;margin:0 .4em}
+.sub-rule{height:1px;background:var(--ink);width:44%;margin:.55em auto .6em}
+
+/* ornamental drop cap opening the lead column */
+.body p.lead::first-letter{
+  float:left;font-size:4.42em;line-height:.78;padding:.06em .1em 0 0;margin:.04em .06em 0 0;
+  font-weight:700;
+}
+.rag{display:block;font-variant:small-caps;letter-spacing:.16em;text-align:center;
+  text-indent:0;font-size:10px;padding:.5em 0 .2em}
+
+/* the engraving, set in column with its caption under a hairline */
+figure.cut{margin:.9em 0 .95em;break-inside:avoid;text-indent:0}
+figure.cut img{display:block;width:100%;height:auto;
+  filter:grayscale(1) contrast(1.22) brightness(.98);mix-blend-mode:multiply}
+figure.cut .ph{display:block;width:100%;padding-top:74%;background:rgba(38,33,26,.14)}
+figure.cut hr{border:0;height:1px;background:var(--ink);margin:.45em 0 .35em}
+figure.cut figcaption{font-variant:small-caps;font-size:9.5px;letter-spacing:.09em;line-height:1.35;text-align:center}
+
+/* a boxed table of prices, the way they were set */
+.table{break-inside:avoid;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:.4em 0;margin:.9em 0;text-indent:0}
+.table b{display:block;text-align:center;font-variant:small-caps;font-weight:400;letter-spacing:.14em;font-size:10px;padding-bottom:.25em}
+.table table{width:100%;border-collapse:collapse;font-size:9.6px}
+.table td{padding:1px 0;border-bottom:1px dotted rgba(38,33,26,.5)}
+.table td:last-child{text-align:right;font-variant:small-caps;letter-spacing:.04em}
+
+.foot{padding-top:16px;font-variant:small-caps;font-size:11px;letter-spacing:.13em;text-align:center}
+
+@media (max-width:1180px){ .body{columns:4} }
+@media (max-width:820px){
+  .sheet{padding:18px 16px 48px}
+  .body{columns:2;column-gap:14px;font-size:10px}
+  .dateline{flex-direction:column;gap:.15rem;text-align:center}
+}
+@media (max-width:430px){ .body{columns:1} .decks{padding-top:12px} }
+</style>
+</head>
+<body>
+<span class="stock" aria-hidden="true"></span>
+
+<div class="sheet">
+  <header class="masthead">
+    <div class="rule r-thick"></div>
+    <div class="gap"></div>
+    <div class="rule r-hair"></div>
+    <h1 class="title">Gazette</h1>
+    <div class="rule r-hair"></div>
+    <p class="motto">Published Every Morning Except the Sabbath &mdash; Established in the Year of the Great Frost</p>
+    <div class="rule r-thin"></div>
+    <div class="dateline">
+      <span>Vol.&nbsp;XLIV.&mdash;No.&nbsp;3,208.</span>
+      <span><em>Saturday Morning, the Eleventh.</em></span>
+      <span>Late Edition. Price Twopence.</span>
+    </div>
+    <div class="rule r-thick"></div>
+  </header>
+
+  <div class="decks">
+    <h1>The Great Engine Set in Motion</h1>
+    <div class="rule r-hair narrow"></div>
+    <h2>Trials Conducted Upon the New Works, Before a Considerable Company</h2>
+    <div class="rule r-thin"></div>
+    <h3>A Full and Particular Account of the Proceedings</h3>
+    <div class="rule r-hair narrow"></div>
+    <h2>Much Smoke, and Very Little Complaint</h2>
+    <div class="rule r-hair narrow"></div>
+    <p class="byline">From a Correspondent at the Works</p>
+  </div>
+
+  <div class="rule r-pair" style="margin-top:12px"></div>
+
+  <main class="body">
+    <p class="lead">The works were opened to inspection a little after seven, the hour having been fixed some weeks before, and a crowd of no small size had gathered at the gates by half past six, standing in a light rain and showing no disposition whatever to go home again. Boys sat upon the wall. Two constables walked the length of the yard and back, and having found nothing to occupy them, walked it a second time.</p>
+    <p>Of the engine itself little need be said that has not been said already in these columns. It stands upon a bed of brick some nine feet by fourteen, is fired from the near side, and carries its flywheel outward where every man may see it turn. The proprietors have made no secret of the cost. Neither have they made any great parade of it.</p>
+    <p>At twenty minutes past the hour the damper was drawn. The fire had been laid since five and wanted little encouragement. A quantity of smoke went up, which the wind took eastward over the sheds, and there was some coughing among those who had pressed too near the door.</p>
+
+    <h4>The First Revolution</h4>
+    <div class="sub-rule"></div>
+    <p>The wheel moved at three minutes before eight, turned once slowly, hesitated in a manner that gave the engineer some anxiety, and then went round a second time and a third without further complaint. A cheer was raised. It was not a large cheer, the greater part of the company being occupied in watching the rod, but it was a sincere one.</p>
+    <p>Thereafter the engine ran for two hours and forty minutes without stopping. The governor was observed to hunt a little in the first quarter hour and settled afterwards. Water was taken twice. No part of the machine was found warm beyond what is proper to it, and the bearings, which had been the subject of some argument in the trade press, gave no trouble at all.</p>
+
+    <figure class="cut">
+      <img src="/demos/assets/engraving.png" alt="" />
+      <hr />
+      <figcaption>The Engine as it Stands Upon its Bed, Drawn from the Near Side. Note the Governor Above the Cylinder, and the Fire Door Standing Open.</figcaption>
+    </figure>
+
+    <p>A gentleman of the party, who has some standing in these matters and who declined to be named, remarked that he had seen the like of it in the north, and that it had run there eleven years and wanted only packing. He was asked whether he would put his own money into it. He said that he would, and then said that he had, which caused some laughter.</p>
+
+    <h4>Of the Attendant Works</h4>
+    <div class="sub-rule"></div>
+    <p>The sheds to the east are finished, save for the glazing of the upper lights, and the roof of the third is to be leaded before the month is out. The yard has been made up with rubble and rolled, and stands the weather better than the road outside it, which is in a condition that will not bear description in a family paper.</p>
+    <p>Twenty-two men are presently employed, of whom nine are of the town and the rest lodged nearby. Two more are expected at the quarter. Wages are paid on the Friday, in coin, at the counting house window, and the men have made no complaint of it that has reached these columns.</p>
+    <p>The question of the chimney remains. It is at present eighty-four feet, which the proprietors hold to be sufficient, and which several of the householders to the east hold to be nothing of the kind. A petition has been got up. It has forty-one names upon it. The matter will come before the vestry on the Tuesday and will not be settled there.</p>
+
+    <div class="table">
+      <b>Prices Current at the Wharf</b>
+      <table>
+        <tr><td>Coal, best round, per ton</td><td>xviii s. vi d.</td></tr>
+        <tr><td>Coal, second sort</td><td>xv s. &mdash;</td></tr>
+        <tr><td>Iron, bar, per cwt.</td><td>xi s. iii d.</td></tr>
+        <tr><td>Oil, lamp, per gallon</td><td>iv s. ix d.</td></tr>
+        <tr><td>Tallow, per stone</td><td>vii s. ii d.</td></tr>
+        <tr><td>Rope, tarred, per fathom</td><td>&mdash; s. viii d.</td></tr>
+        <tr><td>Timber, deal, per hundred</td><td>xxxi s. &mdash;</td></tr>
+      </table>
+    </div>
+
+    <h4>Shipping</h4>
+    <div class="sub-rule"></div>
+    <p>Arrived, since our last: a brig from the eastward with deals and a quantity of pitch; a schooner in ballast, which is to take on coal and sail with the tide on Monday; and a small craft of no particular description carrying apples, which were landed and sold upon the quay within the hour.</p>
+    <p>Sailed: three, all coastwise. Wind at west-south-west, moderate, with rain in the forenoon and clearing towards evening. The glass is falling and the pilots look for dirty weather before the week is out. Masters are advised to see to their moorings.</p>
+
+    <h4>Correspondence</h4>
+    <div class="sub-rule"></div>
+    <p><em>To the Editor.</em> Sir, &mdash; I have read with attention the account given in your last of the state of the road by the new works, and I beg to say that it is if anything too mild. I went along it on Thursday with a horse and cart and lost the better part of an hour and the whole of my temper. If the parish will not mend it, let those who profit by the traffic mend it themselves. I am, Sir, your obedient servant, <em>A Ratepayer.</em></p>
+    <p><em>To the Editor.</em> Sir, &mdash; Your correspondent of last week is in error as to the date. The mill was standing in my grandfather's time and he was born in the year of the comet. I have the lease by me and will show it to any who care to call. <em>An Old Inhabitant.</em></p>
+
+    <h4>Notices</h4>
+    <div class="sub-rule"></div>
+    <p>The reading room will be closed upon the Thursday for the cleaning of the flues, and will open again at the usual hour on the Friday. Members are reminded that newspapers are not to be taken from the room upon any account whatever.</p>
+    <p>Found, upon the towpath, a key of some size on a leather thong. May be had upon application and description at this office.</p>
+    <p>Wanted, a steady lad for the counting house. Must write a plain hand and be quick at figures. No others need apply.</p>
+
+    <h4>The Weather</h4>
+    <div class="sub-rule"></div>
+    <p>The week has been wet throughout, with a hard frost on the Tuesday night that took the last of the beans and did no good at all to the water pipe at the corner of the lane, which burst at about four in the morning and was not attended to until the middle of the afternoon.</p>
+    <p>Rain fell upon five days out of the seven, to the amount of an inch and a quarter, which is above the average for the month and a good deal above what the low ground will carry. Two fields to the south of the bridge stood under water on the Wednesday and were still standing under it on the Friday.</p>
+    <p>The glass stood at twenty-nine and a half at noon on Thursday and has fallen since. Old men in the town look for snow. Old men in the town have looked for snow every week since the first of the month, and have so far been disappointed, but they are patient.</p>
+
+    <h4>Before the Magistrates</h4>
+    <div class="sub-rule"></div>
+    <p>A carrier was summoned for leaving his horse and van standing in the road without any person in charge of them, whereby the way was obstructed for the better part of an hour. He said in his defence that he had gone in to get out of the rain and had meant to be but a minute. Fined five shillings and costs, the bench observing that a minute in the dry is a long minute.</p>
+    <p>Two lads were charged with getting over the wall of the timber yard on the Sunday and were discharged with a caution, no damage being proved and the watchman admitting that he had not actually seen them get over but had heard something and assumed the rest.</p>
+    <p>A woman applied for advice respecting a chimney which smokes into her room whenever her neighbour lights his fire. She was told that the matter was not one for this court and that she might do better to speak to the neighbour, which she said she had done eleven times.</p>
+    <p>An application for a licence to sell beer at the house by the ferry was adjourned for a fortnight, the bench desiring to know first who exactly proposes to keep it, a point upon which the papers were found to be silent.</p>
+
+    <h4>Births, Marriages, and Deaths</h4>
+    <div class="sub-rule"></div>
+    <p>On the fourth, at the cottages behind the yard, a son. On the sixth, at the house in the terrace, a daughter, both doing well. On the same day, at the lodgings above the ropewalk, a son, since named for his grandfather.</p>
+    <p>On the seventh, at the parish church, after banns, a mariner of this town to a young woman of the same. The bells were rung. The weather did not oblige and the party went to the schoolroom instead of the green.</p>
+    <p>On the second, at his own house, in his eighty-first year, a shipwright, forty years at the same yard and known to everyone who ever passed its gate. He was buried on the Friday and the yard stopped work for the hour, which has not happened in living memory.</p>
+    <p>On the fifth, suddenly, a child of eighteen months. On the eighth, after a long illness borne with great patience, a woman of this parish, aged sixty-four. Friends will please accept this the only intimation.</p>
+
+    <div class="table">
+      <b>The Corn Market</b>
+      <table>
+        <tr><td>Wheat, per quarter</td><td>lii s. &mdash;</td></tr>
+        <tr><td>Barley, grinding</td><td>xxix s. vi d.</td></tr>
+        <tr><td>Oats, black</td><td>xxi s. iii d.</td></tr>
+        <tr><td>Beans, small</td><td>xxxviii s. &mdash;</td></tr>
+        <tr><td>Peas, boiling</td><td>xli s. ix d.</td></tr>
+        <tr><td>Hay, per load</td><td>lxx s. &mdash;</td></tr>
+        <tr><td>Straw, per load</td><td>xxvi s. vi d.</td></tr>
+      </table>
+    </div>
+
+    <p>The market was thinly attended, the roads being what they are, and business was slow in consequence. Wheat held its price. Barley was easier. Of oats there were only three loads on the whole of the ground and they went early and at a figure that will not be believed by anyone who was not there to see it.</p>
+    <p>The dealers complain, as the dealers always complain, that the quality is not what it was and that the sample never answers to the bulk. The growers complain that the dealers are a set of men with whom no honest business can be done. Both parties then went and had their dinners at the same table.</p>
+
+    <h4>Advertisements</h4>
+    <div class="sub-rule"></div>
+    <p>To be Let, a small house with a garden behind it and a pump of its own, in the row facing the water. Newly painted. Would suit a quiet family. Apply at this office.</p>
+    <p>For Sale, a cart, nearly new, the shafts sound, the wheels lately tyred. Sold only because the horse is dead and no other has been got. May be seen at the yard any day but the Sunday.</p>
+    <p>Lost, between the bridge and the top of the hill, a parcel done up in brown paper and string. Of no value to any but the owner. A reward of two shillings, and no questions of any kind.</p>
+    <p>Notice is hereby given that the footpath across the upper field will be stopped for the two days following the twentieth, for the mending of the stile, and that persons crossing during that time do so upon their own account.</p>
+    <p>Wanted, a woman to come in three mornings in the week. Must be clean, sober, and able to manage a copper. Character required and will be strictly enquired into.</p>
+    <p>Wanted, immediately, a quantity of good dry sacks. Any number taken. State price, delivered at the wharf.</p>
+    <p>Board and Lodging for two respectable young men, in a house where there are no children and no dog. Terms moderate. Meals at the usual hours and not kept back for anybody.</p>
+
+    <h4>Answers to Correspondents</h4>
+    <div class="sub-rule"></div>
+    <p><em>Enquirer.</em> &mdash; The date you want is not in our file, which begins after the fire. Try the vestry books.</p>
+    <p><em>One Who Was There.</em> &mdash; Your letter is too long by half and names three persons who are alive. Send it again with the names out.</p>
+    <p><em>Constant Reader.</em> &mdash; We do not print poetry. We have never printed poetry. We are sorry to have to say so for the fourth time this year.</p>
+    <p><em>A Subscriber.</em> &mdash; If the paper does not reach you by the Saturday it is the fault of the coach and not of this office, and the coach has been spoken to.</p>
+
+    <p class="rag">Printed and Published at the Office of this Paper, in the Passage off the Market Place</p>
+  </main>
+
+  <div class="rule r-thick" style="margin-top:14px"></div>
+  <p class="foot">The Whole of the Contents of this Sheet is Set in Metal and Printed Upon a Flat Bed &mdash; No Part of it is Genuine</p>
+</div>
+
+<a class="heft-back" href="/#work">&#8592; BACK</a>
+<script src="/demos/back.js"></script>
+<script>
+// If the cut never arrived from the foundry, leave a blank of the right size.
+(function () {
+  document.querySelectorAll("figure.cut img").forEach(function (img) {
+    var fail = function () {
+      var ph = document.createElement("span");
+      ph.className = "ph";
+      img.replaceWith(ph);
+    };
+    img.addEventListener("error", fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+})();
+</script>
+</body>
+</html>

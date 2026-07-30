@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Progressive enhancement gate: physics/parked layout applies only when JS
+         is present. Runs synchronously before paint, so no-JS gets the readable
+         document with no flash. main.ts removes this class if boot() throws. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEFT</title>
+    <meta name="description" content="Web design and maintenance. Built heavy, runs fast." />
+    <!-- above-the-fold faces, preloaded so HEFT + the sub-line paint fast (LCP) -->
+    <link rel="preload" href="/fonts/Tanker-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/MartianMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- specimen posters: prefetched so entering a STYLES plate has no blank flash -->
+    <link rel="prefetch" as="image" href="/specimen/specimen-01.jpg" />
+    <link rel="prefetch" as="image" href="/specimen/specimen-02.jpg" />
+    <link rel="prefetch" as="image" href="/specimen/specimen-03.jpg" />
+    <!-- cascade objects: prefetched so the fall has no pop-in -->
+    <link rel="prefetch" as="image" href="/specimen/piano.png" />
+    <link rel="prefetch" as="image" href="/specimen/fall-fridge.png" />
+    <link rel="prefetch" as="image" href="/specimen/fall-bathtub.png" />
+    <link rel="prefetch" as="image" href="/specimen/fall-cabinet.png" />
+    <link rel="prefetch" as="image" href="/specimen/fall-armchair.png" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/fonts.css" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+  </head>
+  <body>
+    <!-- Duotone filter for the WHO WE ARE video: strip to luminance, then remap
+         shadows→ink / highlights→substrate. Values are the current palette baked
+         in (so it duotones even with no JS); whoVideo.ts re-syncs them live from
+         the CSS variables, so a palette change carries through. -->
+    <svg class="heft-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="heft-duotone" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <!-- Crushed duotone ramp (gamma 2.4): shadows + midtones map to ink,
+               only true highlights reach substrate. Still on the ink↔substrate
+               axis (no third hue). Non-linear 5-point table; whoVideo.ts re-syncs
+               these from the live palette. -->
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.0627 0.1023 0.2240 0.4348 0.9137" />
+            <feFuncG type="table" tableValues="0.0627 0.1025 0.2247 0.4365 0.9176" />
+            <feFuncB type="table" tableValues="0.0627 0.1018 0.2217 0.4297 0.9020" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- keyboard nav first in the tab order (fixed bottom-right visually) -->
+    <nav id="index-nav" aria-label="Site index">
+      <button id="index-toggle" type="button" aria-haspopup="dialog">INDEX</button>
+      <dialog id="index-dialog" aria-label="Site index">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#styles">Styles</a></li>
+          <li><a href="#rates">Rates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </dialog>
+    </nav>
+
+    <main>
+      <section id="hero" aria-label="Heft">
+        <h1 id="wordmark" aria-label="HEFT">
+          <span class="hero-letter" aria-hidden="true">H</span>
+          <span class="hero-letter" aria-hidden="true">E</span>
+          <span class="hero-letter" aria-hidden="true">F</span>
+          <span class="hero-letter" aria-hidden="true">T</span>
+        </h1>
+        <p id="subline" class="hero-subline">Web design and maintenance. Built heavy, runs fast.</p>
+        <div id="annotations" aria-hidden="true"></div>
+      </section>
+
+      <div class="spacer" aria-hidden="true">
+        <span class="depth-tag" style="top: 22%; left: 12%; transform: rotate(-3deg)">NOTHING HERE. KEEP SCROLLING.</span>
+        <span class="depth-tag" style="top: 58%; left: 66%; transform: rotate(4deg)">-1200PX</span>
+        <span class="depth-tag" style="top: 80%; left: 30%; transform: rotate(-1deg)">LOAD PATH: DOWN</span>
+      </div>
+
+      <!-- WORK: five demo plates hung from a gantry rail. The rail spins with
+           real momentum and loops forever; each plate carries a live, inert,
+           scaled-down iframe of the demo page it opens. Plates are real links,
+           so the section works with no JS at all (plain horizontal strip);
+           deck.ts intercepts the click and grows the plate into a takeover. -->
+      <section id="work" class="section deck" aria-label="Work">
+        <!-- readable headline when physics can't run; hidden once JS enhances -->
+        <div class="fallback">
+          <h2>Work</h2>
+          <p>Six demo pages. Visual only — nothing in them functions.</p>
+        </div>
+
+        <div class="deck-stage">
+          <div class="deck-gantry" aria-hidden="true"></div>
+          <ul class="deck-rail" id="deck-rail">
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-01.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">01 / HEADER + NAV</span>
+                </a>
+              </div>
+            </li>
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-02.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">02 / HERO</span>
+                </a>
+              </div>
+            </li>
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-03.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">03 / BODY</span>
+                </a>
+              </div>
+            </li>
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-04.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">04 / PRODUCT + LISTING</span>
+                </a>
+              </div>
+            </li>
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-05.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">05 / FOOTER + CONTACT</span>
+                </a>
+              </div>
+            </li>
+            <li class="deck-hanger">
+              <div class="deck-swing">
+                <span class="deck-clip" aria-hidden="true"></span>
+                <span class="deck-wire" aria-hidden="true"></span>
+                <a class="deck-plate" href="/demos/demo-06.html">
+                  <span class="deck-view" aria-hidden="true"></span>
+                  <span class="deck-label">06 / STANDARD</span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="styles" class="section" aria-label="Styles">
+        <!-- readable content when physics can't run; hidden once JS enhances -->
+        <div class="fallback">
+          <h2>Styles</h2>
+          <ul>
+            <li><a href="/specimen-01.html">Specimen 01 — Zero G</a></li>
+            <li><a href="/specimen-02.html">Specimen 02 — Liquid</a></li>
+            <li><a href="/specimen-03.html">Specimen 03 — Reversed</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- WHO WE ARE: a full-bleed skyline, duotoned to concrete + ink, as the
+           section's moving ground. A settled section — the copy sits on solid
+           ink bars over it, not falling. -->
+      <section id="whoweare" aria-label="Who we are">
+        <video
+          class="who-video"
+          muted
+          loop
+          autoplay
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="/video/skyline.mp4" type="video/mp4" />
+        </video>
+        <div class="who-grain" aria-hidden="true"></div>
+
+        <div class="who-copy">
+          <h2 class="who-head"><span class="bar">WHO WE ARE</span></h2>
+          <p class="who-line"><span class="bar">Seniors out of Florida and Rice.</span></p>
+          <p class="who-line"><span class="bar">We build sites and keep them running.</span></p>
+          <p class="who-line"><span class="bar">Based in Gainesville.</span></p>
+          <p class="who-line"><span class="bar">Reaching Addis Ababa through <a class="silicon-link" href="https://siliconeth.netlify.app/" target="_blank" rel="noopener">Silicon</a>, our partner on the ground there.</span></p>
+          <p class="who-line"><span class="bar">Two campuses, one shop, a partner abroad.</span></p>
+          <p class="who-line who-line-final"><span class="bar">Still falling forward.</span></p>
+
+          <div class="who-affil">
+            <div class="affil-group">
+              <span class="affil-label">AFFILIATION</span>
+              <span class="affil-marks">
+                <span class="affil-mark" data-logo="/specimen/logo-uf.svg" role="img" aria-label="University of Florida"></span>
+                <span class="affil-mark" data-logo="/specimen/logo-rice.svg" role="img" aria-label="Rice University"></span>
+              </span>
+            </div>
+            <div class="affil-group affil-partner">
+              <span class="affil-label">PARTNER</span>
+              <a class="affil-mark" href="https://siliconeth.netlify.app/" target="_blank" rel="noopener" data-logo="/specimen/SiliconLogo.svg" role="img" aria-label="Silicon"></a>
+              <!-- A callout on a spec drawing that happens to be a speech
+                   bubble: hard-edged ink chip, thin straight leader, square node
+                   landing on the Silicon mark. Points at PARTNER only, never at
+                   the AFFILIATION marks. -->
+              <a
+                class="who-callout"
+                href="https://siliconeth.netlify.app/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="who-callout-leader" aria-hidden="true"></span>
+                WE BUILT THIS ONE TOO.
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <span class="depth-tag who-tag-fall" aria-hidden="true">STILL FALLING.</span>
+        <span class="depth-tag who-tag-depth" aria-hidden="true">-3400PX</span>
+      </section>
+
+      <section id="rates" class="section" aria-label="Rates">
+        <div class="fallback">
+          <h2>Rates</h2>
+          <p>Build. $1,800. One site. Designed, built, live. Yours outright.</p>
+          <p>Maintain. $150 a month. Updates, backups, fixes. We answer the phone.</p>
+          <p class="fallback-aside">No invoices you need a lawyer to read.</p>
+        </div>
+      </section>
+
+      <!-- A cascade of heavy goods falls through the void from RATES into
+           CONTACT: a "keep scrolling, almost there" gesture with weight behind
+           it. Five objects, staggered lanes / speeds / start-points / rotations,
+           each scroll-scrubbed with velocity blur. Decorative, no box edges.
+           Each wrapper carries fall position + screen-vertical blur; the inner
+           img carries the tumble so the blur never rotates off-axis. -->
+      <section id="pianovoid" aria-hidden="true">
+        <div class="piano-stage">
+          <!-- data-size is the 1× design intent; piano.ts renders it at 2× on
+               desktop and clamps each lane so a doubled object cannot be
+               clipped by a viewport edge. Lanes are pushed wide and the timing
+               windows are separated so the two outermost objects are never
+               mid-frame together. data-p1 stays ≤0.98 or an object is still on
+               screen when CONTACT begins. -->
+          <div class="fall-wrap" data-lane="12" data-p0="0.10" data-p1="0.66" data-rot="300" data-size="28" data-r="0.30">
+            <img class="fall-obj" src="/specimen/fall-fridge.png" alt="" draggable="false" />
+          </div>
+          <div class="fall-wrap" data-lane="30" data-p0="0.60" data-p1="0.98" data-rot="235" data-size="26" data-r="0.66">
+            <img class="fall-obj" src="/specimen/fall-cabinet.png" alt="" draggable="false" />
+          </div>
+          <div class="fall-wrap" data-lane="70" data-p0="0.52" data-p1="0.97" data-rot="-175" data-size="24" data-r="0.82">
+            <img class="fall-obj" src="/specimen/fall-armchair.png" alt="" draggable="false" />
+          </div>
+          <div class="fall-wrap" data-lane="92" data-p0="0.00" data-p1="0.58" data-rot="-255" data-size="26" data-r="0.44">
+            <img class="fall-obj" src="/specimen/fall-bathtub.png" alt="" draggable="false" />
+          </div>
+          <div class="fall-wrap fall-hero" data-lane="52" data-p0="0.30" data-p1="0.84" data-rot="330" data-size="32" data-r="0.54">
+            <img class="fall-obj" src="/specimen/piano.png" alt="" draggable="false" />
+          </div>
+          <span class="depth-tag pv-tag-depth">-5600PX</span>
+          <span class="depth-tag pv-tag-note">ALMOST GROUNDED.</span>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact" aria-label="Contact">
+        <div class="contact-inner">
+          <span class="bolt bolt-note" aria-hidden="true">NOTHING FALLS HERE.</span>
+          <h2 class="contact-head">
+            CONTACT
+            <span class="bolt bolt-tl" aria-hidden="true">BOLTED</span>
+            <span class="bolt bolt-tr" aria-hidden="true">BOLTED</span>
+            <span class="bolt bolt-bl" aria-hidden="true">BOLTED</span>
+            <span class="bolt bolt-br" aria-hidden="true">BOLTED</span>
+          </h2>
+          <a class="contact-link" href="mailto:hello@heft.example" aria-label="Email hello@heft.example (draft)">
+            HELLO@HEFT.EXAMPLE<span class="bolt link-bolt" aria-hidden="true">BOLTED</span>
+            <span class="draft-mark" aria-hidden="true">[DRAFT]</span>
+          </a>
+          <a class="contact-link" href="tel:+13520000000" aria-label="Call +1 352 000 0000 (draft)">
+            +1 352 000 0000<span class="bolt link-bolt" aria-hidden="true">BOLTED</span>
+            <span class="draft-mark" aria-hidden="true">[DRAFT]</span>
+          </a>
+          <p class="contact-line">Gainesville, Florida. We work with people we can drive to.</p>
+
+          <!-- Netlify Forms. This markup must exist in the BUILT static HTML —
+               Netlify parses the deployed file at deploy time, so none of it may
+               be rendered by JavaScript, and the submit must POST natively. The
+               hidden form-name matches the form's name attribute exactly. -->
+          <form
+            class="contact-form"
+            name="contact"
+            method="POST"
+            action="/thanks.html"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <label class="form-hp" aria-hidden="true"
+              >Leave this field empty
+              <input name="bot-field" tabindex="-1" autocomplete="off" />
+            </label>
+
+            <span class="bolt form-bolt-tl" aria-hidden="true">BOLTED</span>
+            <span class="bolt form-bolt-tr" aria-hidden="true">BOLTED</span>
+            <span class="bolt form-bolt-bl" aria-hidden="true">BOLTED</span>
+            <span class="bolt form-bolt-br" aria-hidden="true">BOLTED</span>
+
+            <div class="field">
+              <label for="cf-name">NAME</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="cf-email">EMAIL</label>
+              <input id="cf-email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="cf-message">MESSAGE</label>
+              <textarea id="cf-message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button class="form-send" type="submit">SEND</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-partner">In partnership with <a href="https://siliconeth.netlify.app/" target="_blank" rel="noopener">Silicon Computer and Communications</a></p>
+      <p class="footer-copy">HEFT &copy; 2026. Gainesville, FL.</p>
+    </footer>
+
+    <div id="nav-pile" aria-hidden="true"></div>
+    <span id="nav-cue" aria-hidden="true">&#8598; GRAB / THROW</span>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

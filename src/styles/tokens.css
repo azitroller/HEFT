@@ -1,0 +1,55 @@
+/* HEFT — tokens. Everything here derives from CLAUDE.md. Four colors, no others. */
+
+:root {
+  /* palette */
+  --substrate: #e9eae6; /* cold concrete — page background */
+  --ink: #101010; /* iron black — primary type, heavy fills */
+  --safety: #ffc400; /* safety yellow — single accent: "look here" / "interact here" */
+  --draft: #2242c8; /* drafting blue — annotations and marginalia only */
+
+  /* type faces — self-hosted woff2, font-display: block (declared when files land) */
+  --face-display: "Tanker", sans-serif; /* enormous, uppercase, tight */
+  --face-aside: "Gambarino", serif; /* asides and pull-lines only, never above 2rem */
+  --face-mono: "Martian Mono", monospace; /* annotations, labels, nav slab text */
+
+  /* type scale */
+  --size-display: clamp(7rem, 14vw, 24rem); /* 12rem and up on desktop */
+  --size-aside: 1.5rem; /* Gambarino ceiling is 2rem */
+  --size-body: 1rem;
+  --size-label: 0.8125rem; /* mono labels, wide tracking */
+  --size-annotation: 0.6875rem; /* measurements, marginalia */
+
+  /* tracking */
+  --track-display: -0.03em; /* tight */
+  --track-mono: 0.14em; /* wide, uppercase */
+
+  /* spacing — dense; emptiness is a bug */
+  --gap-1: 0.25rem;
+  --gap-2: 0.5rem;
+  --gap-3: 1rem;
+  --gap-4: 2rem;
+
+  /* edges */
+  --radius: 0px; /* never above 2px anywhere */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--substrate);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--safety);
+  outline-offset: 0;
+  border-radius: 0;
+}

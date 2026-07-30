@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Standard — Home Services Homepage</title>
+<script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
+<link rel="stylesheet" href="/demos/back.css" />
+<style>
+/* ---------------------------------------------------------------------------
+   06 / STANDARD — the restrained one.
+   This is the plain, professional site a normal business actually needs, so
+   Heft's charter is suspended for this file only: centred-ish header nav, a
+   card row, small radii, soft shadows, a hero with a photograph. The discipline
+   here is not invention, it is care — an 8px spacing rhythm, real hierarchy,
+   one calm accent, and no motion of any kind.
+--------------------------------------------------------------------------- */
+@font-face{
+  font-family:"Public Sans";
+  src:url("/demos/fonts/PublicSans.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+
+:root{
+  --ink:#1b2227;
+  --body:#4a565f;
+  --muted:#77848d;
+  --line:#e2e7ea;
+  --wash:#f5f8f9;
+  --accent:#12657f;        /* one calm, trustworthy accent */
+  --accent-dark:#0e4f64;
+  --white:#fff;
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r:4px;
+  --shadow:0 1px 2px rgba(27,34,39,.06), 0 8px 24px rgba(27,34,39,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--white);color:var(--body);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.18;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s4)}
+
+/* ------------------------------------------------------------- header */
+.topbar{background:var(--ink);color:#c9d4da;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:var(--s3);padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.topbar a{color:#c9d4da}
+.topbar a:hover{color:var(--white)}
+
+header.site{border-bottom:1px solid var(--line);background:var(--white)}
+header.site .wrap{display:flex;align-items:center;gap:var(--s5);padding-top:var(--s3);padding-bottom:var(--s3)}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand svg{width:36px;height:36px;flex:0 0 36px}
+.brand .name{display:block;font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.02em;line-height:1.15}
+.brand .sub{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+nav.main{margin-left:auto;display:flex;align-items:center;gap:var(--s4)}
+nav.main a{color:var(--ink);font-weight:600;font-size:15.5px;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+nav.main a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+
+.callnow{display:flex;align-items:center;gap:var(--s2);flex:0 0 auto}
+.callnow .num{font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.callnow .lab{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.btn{
+  display:inline-block;background:var(--accent);color:var(--white);
+  font-weight:700;font-size:16px;padding:14px var(--s4);border:0;
+  border-radius:var(--r);cursor:pointer;text-align:center;
+}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:var(--white)}
+.btn:focus-visible{outline:3px solid #7fb4c4;outline-offset:2px}
+
+/* --------------------------------------------------------------- hero */
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:var(--s7);align-items:center;
+  padding-top:var(--s7);padding-bottom:var(--s7)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s2)}
+.hero h1{font-size:clamp(2.1rem,3.6vw,3.15rem);font-weight:800;margin-bottom:var(--s3)}
+.hero p.lede{font-size:19px;max-width:34em;margin-bottom:var(--s4)}
+.hero .actions{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s4)}
+.trustrow{display:flex;gap:var(--s5);flex-wrap:wrap;padding-top:var(--s3);border-top:1px solid var(--line)}
+.trustrow div{font-size:14px}
+.trustrow b{display:block;color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.shot{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .ph{width:100%;padding-top:56%;background:var(--wash)}
+
+/* ----------------------------------------------------------- services */
+.services{padding:var(--s7) 0;background:var(--wash);border-bottom:1px solid var(--line)}
+.sechead{max-width:44em;margin-bottom:var(--s5)}
+.sechead h2{font-size:clamp(1.6rem,2.5vw,2.1rem);font-weight:800;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
+.card .ico{width:44px;height:44px;border-radius:var(--r);background:#e6f0f3;color:var(--accent);
+  display:flex;align-items:center;justify-content:center;margin-bottom:var(--s3)}
+.card h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.card p{font-size:16px;margin-bottom:var(--s3)}
+.card ul{margin:0 0 var(--s3);padding-left:1.15em;font-size:15.5px}
+.card li{margin-bottom:6px}
+.card .more{font-weight:700;font-size:15.5px}
+.card .more:hover{text-decoration:underline}
+
+/* -------------------------------------------------------------- why us */
+.why{padding:var(--s7) 0;border-bottom:1px solid var(--line)}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:start}
+.why h2{font-size:clamp(1.6rem,2.5vw,2.1rem);font-weight:800;margin-bottom:var(--s3)}
+.points{display:grid;gap:var(--s3)}
+.point{display:flex;gap:var(--s2)}
+.point svg{flex:0 0 22px;width:22px;height:22px;color:var(--accent);margin-top:3px}
+.point b{display:block;color:var(--ink);font-weight:700;font-size:16.5px}
+.point span{font-size:16px}
+
+/* -------------------------------------------------------------- footer */
+footer.site{background:var(--ink);color:#aab7bf;padding:var(--s6) 0 var(--s4);font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s5);padding-bottom:var(--s5)}
+footer.site h4{color:var(--white);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 var(--s2)}
+footer.site a{color:#aab7bf}
+footer.site a:hover{color:var(--white)}
+footer.site ul{margin:0;padding:0;list-style:none}
+footer.site li{margin-bottom:8px}
+footer.site .brand .name{color:var(--white)}
+footer.site .brand svg{color:var(--white)}
+footer.site .blurb{margin-top:var(--s2);max-width:30em}
+.hours{display:grid;grid-template-columns:auto auto;gap:6px var(--s2);font-variant-numeric:tabular-nums}
+.hours dt{color:#8b99a2}
+.hours dd{margin:0;color:var(--white)}
+.legal{border-top:1px solid #2c353b;padding-top:var(--s3);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:13.5px;color:#8b99a2}
+
+/* -------------------------------------------------------------- narrow */
+@media (max-width:900px){
+  .hero .wrap,.why .wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .cards{grid-template-columns:1fr;gap:var(--s2)}
+  footer.site .cols{grid-template-columns:1fr;gap:var(--s4)}
+  header.site .wrap{flex-wrap:wrap;gap:var(--s3)}
+  nav.main{order:3;width:100%;margin-left:0;gap:var(--s3);flex-wrap:wrap}
+  .callnow{margin-left:auto}
+}
+@media (max-width:560px){
+  .wrap{padding:0 var(--s3)}
+  .hero .wrap{padding-top:var(--s5);padding-bottom:var(--s5)}
+  .services,.why{padding:var(--s5) 0}
+  .trustrow{gap:var(--s3)}
+  .callnow .lab{display:none}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Licensed &amp; insured &middot; Serving the county since 1998</span>
+    <span><a href="#">Emergency service available</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Heating and Air, home">
+      <!-- abstract geometric mark: a vane over a coil, no letterform, no name -->
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="4" fill="#12657f"/>
+        <path d="M18 8v20M8 18h20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="4.6" fill="#12657f" stroke="#fff" stroke-width="2.4"/>
+      </svg>
+      <span>
+        <span class="name">Heating &amp; Air</span>
+        <span class="sub">Residential service</span>
+      </span>
+    </a>
+
+    <nav class="main" aria-label="Main">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Maintenance</a>
+      <a href="#">Service area</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <div class="callnow">
+      <span>
+        <span class="lab">Call the shop</span>
+        <span class="num">(352) 000-0000</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Repair &middot; Replacement &middot; Maintenance</p>
+      <h1>Heat back on today, not next week.</h1>
+      <p class="lede">
+        Straight answers, a written price before we start, and a technician who
+        cleans up after himself. Most repairs finish in one visit.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#">Book a service call</a>
+        <a class="btn ghost" href="#">See maintenance plans</a>
+      </div>
+      <div class="trustrow">
+        <div><b>Same day</b>Calls before 2pm</div>
+        <div><b>2 years</b>Warranty on parts</div>
+        <div><b>410</b>Reviews, 4.8 average</div>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/demos/assets/standard-hero.png" alt="A technician servicing an outdoor condenser unit beside a house." />
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>What we do</h2>
+      <p>Three things, done properly. If it is outside our trade we will tell you and point you somewhere better.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l14 8M5 16l14-8"/></svg>
+        </div>
+        <h3>Repair</h3>
+        <p>Diagnosis on the first visit, with the common parts already on the van.</p>
+        <ul>
+          <li>No cooling or no heat</li>
+          <li>Short cycling and frozen coils</li>
+          <li>Thermostat and control faults</li>
+        </ul>
+        <a class="more" href="#">Repair details &rarr;</a>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 9h6"/></svg>
+        </div>
+        <h3>Replacement</h3>
+        <p>Sizing done by measurement, not by guessing from the old unit's label.</p>
+        <ul>
+          <li>Load calculation included</li>
+          <li>Two or three options, plainly priced</li>
+          <li>Old equipment hauled away</li>
+        </ul>
+        <a class="more" href="#">Replacement details &rarr;</a>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        </div>
+        <h3>Maintenance</h3>
+        <p>Two visits a year keeps the warranty valid and the bills predictable.</p>
+        <ul>
+          <li>Spring and autumn service</li>
+          <li>Priority scheduling</li>
+          <li>Filters supplied</li>
+        </ul>
+        <a class="more" href="#">Plan details &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div>
+      <h2>Why people call us back</h2>
+      <p>
+        We are a small shop. The person who answers the phone knows the person
+        who comes to the house, and both of them will still be here next year.
+      </p>
+      <p style="margin-top:var(--s3)"><a class="btn" href="#">Book a service call</a></p>
+    </div>
+    <div class="points">
+      <div class="point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><b>A price before the work</b>In writing, and it does not move once you have agreed to it.</span>
+      </div>
+      <div class="point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><b>Technicians, not salespeople</b>Nobody is paid a commission for talking you into a new system.</span>
+      </div>
+      <div class="point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><b>We arrive when we said</b>If we are running late you get a call, not silence.</span>
+      </div>
+      <div class="point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><b>Clean when we leave</b>Drop cloths, shoe covers, and the old parts shown to you before they go.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#" aria-label="Heating and Air, home">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 8v20M8 18h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="4.6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+          <span><span class="name">Heating &amp; Air</span></span>
+        </a>
+        <p class="blurb">Residential heating and cooling service. Licensed and insured. Emergency calls answered outside office hours.</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <dl class="hours">
+          <dt>Mon&ndash;Fri</dt><dd>7:30 &ndash; 17:30</dd>
+          <dt>Saturday</dt><dd>8:00 &ndash; 13:00</dd>
+          <dt>Sunday</dt><dd>Emergency only</dd>
+          <dt>Holidays</dt><dd>Emergency only</dd>
+        </dl>
+      </div>
+      <div>
+        <h4>Service area</h4>
+        <ul>
+          <li>City and surrounding county</li>
+          <li>North to the river</li>
+          <li>South to the county line</li>
+          <li><a href="#">Check your address</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 &middot; Licence #000000</span>
+      <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="heft-back" href="/#work">&#8592; BACK</a>
+<script src="/demos/back.js"></script>
+<script>
+// If the photograph is missing, hold its place rather than collapsing the grid.
+(function () {
+  var img = document.querySelector(".shot img");
+  if (!img) return;
+  var fail = function () {
+    var ph = document.createElement("span");
+    ph.className = "ph";
+    img.replaceWith(ph);
+  };
+  img.addEventListener("error", fail);
+  if (img.complete && img.naturalWidth === 0) fail();
+})();
+</script>
+</body>
+</html>
