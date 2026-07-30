@@ -4,7 +4,7 @@
    charcoal, riso paper, newsprint, lacquer green, or blown-out photocopy. */
 @font-face {
   font-family: "Martian Mono";
-  src: url("/fonts/MartianMono-Regular.woff2") format("woff2");
+  src: url("../fonts/MartianMono-Regular.woff2") format("woff2");
   font-display: block;
 }
 

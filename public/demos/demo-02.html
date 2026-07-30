@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Risograph Poster — Hero</title>
 <script>if(window.parent!==window)document.documentElement.className+=" heft-framed";</script>
-<link rel="stylesheet" href="/demos/back.css" />
+<link rel="stylesheet" href="back.css" />
 <style>
-@font-face{font-family:"Anton";src:url("/demos/fonts/Anton.woff2") format("woff2");font-display:block}
-@font-face{font-family:"ArchivoBlack";src:url("/demos/fonts/ArchivoBlack.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Anton";src:url("fonts/Anton.woff2") format("woff2");font-display:block}
+@font-face{font-family:"ArchivoBlack";src:url("fonts/ArchivoBlack.woff2") format("woff2");font-display:block}
 
 :root{
   --paper:#efeadc;      /* uncoated stock, never pure white */
@@ -140,7 +140,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper)
   <div class="ink ink-pink" id="drum">
     <div class="art">
       <div class="shot">
-        <img src="/demos/assets/riso-subject.png" alt="" />
+        <img src="assets/riso-subject.png" alt="" />
         <span class="tint"></span>
       </div>
 
@@ -178,8 +178,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper)
   <span class="fibre" aria-hidden="true"></span>
 </div>
 
-<a class="heft-back" href="/#work">&#8592; BACK</a>
-<script src="/demos/back.js"></script>
+<a class="heft-back" href="../#work">&#8592; BACK</a>
+<script src="back.js"></script>
 <script>
 // The second drum is the same artwork again, printed in the other ink and a few
 // pixels out. Cloning it is the whole trick — nothing is drawn twice by hand.

@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# The repo holds SOURCE only — dist/ is gitignored — so Pages cannot serve the
+# repository root: it would hand the browser Vite's unbuilt index.html and a
+# TypeScript entry point (Pages serves .ts as video/mp2t, which no browser will
+# execute). This workflow builds and publishes dist/ instead.
+#
+# Pages must be set to "GitHub Actions" as its source, not "Deploy from a branch".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; let a newer push supersede an in-flight one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # tsc runs first via the build script, so a type error fails the deploy
+      # rather than shipping a broken bundle.
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

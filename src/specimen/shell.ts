@@ -14,7 +14,9 @@ export interface Shell {
   exit(): void;
 }
 
-const RETURN_TO = "/#work";
+// Built from BASE_URL rather than hard-coded: a literal "/#work" would leave the
+// repo subpath on a GitHub Pages deploy and land on the domain root.
+const RETURN_TO = `${import.meta.env.BASE_URL}#work`;
 /** Pointer speed (px/frame) past which a BACK drag counts as a throw. */
 const THROW_SPEED = 11;
 

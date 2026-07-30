@@ -298,10 +298,16 @@ export function buildSections(
 
   // Static stills, never iframes: each specimen boots a heavy engine (WebGL
   // fluid, canvas drift, scroll-scrub) and only one may run at a time.
+  //
+  // Paths built from BASE_URL, not hard-coded with a leading slash: Vite rewrites
+  // absolute URLs in markup and CSS it processes, but never inside a JS string,
+  // so a literal "/specimen/..." would 404 on any subpath deploy (GitHub Pages
+  // serves this at /HEFT/). BASE_URL is "/" in dev and the real base in a build.
+  const B = import.meta.env.BASE_URL;
   const SPECIMENS = [
-    { text: "SPECIMEN 01 — ZERO G", href: "/specimen-01.html", still: "/specimen/specimen-01.jpg" },
-    { text: "SPECIMEN 02 — LIQUID", href: "/specimen-02.html", still: "/specimen/specimen-02.jpg" },
-    { text: "SPECIMEN 03 — REVERSED", href: "/specimen-03.html", still: "/specimen/specimen-03.jpg" },
+    { text: "SPECIMEN 01 — ZERO G", href: `${B}specimen-01.html`, still: `${B}specimen/specimen-01.jpg` },
+    { text: "SPECIMEN 02 — LIQUID", href: `${B}specimen-02.html`, still: `${B}specimen/specimen-02.jpg` },
+    { text: "SPECIMEN 03 — REVERSED", href: `${B}specimen-03.html`, still: `${B}specimen/specimen-03.jpg` },
   ];
 
   // Desktop: three plates side by side on ONE floor line, sized so the whole
